@@ -1,0 +1,76 @@
+.iso-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.iso-card {
+  min-height: 150px;
+  padding: 10px;
+  border: 2px dashed var(--color-border-soft);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface);
+}
+
+.iso-card--found {
+  border-style: solid;
+  border-color: #30a46c;
+}
+
+.iso-card .mol {
+  max-height: 180px;
+}
+
+.iso-card .formula-view > p.small {
+  display: none;
+}
+
+.iso-card__name {
+  margin-top: 6px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.iso-card__unknown {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--color-border-soft);
+}
+
+.naming__molecule {
+  margin: 12px 0;
+  min-height: 160px;
+}
+
+.reaction__equation {
+  margin-top: 14px;
+  font-size: 1.35rem;
+  line-height: 1.6;
+}
+
+.reaction__arrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 6px;
+  vertical-align: middle;
+}
+
+.reaction__arrow small {
+  font-family: system-ui, sans-serif;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.structure-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  margin-top: 14px;
+}

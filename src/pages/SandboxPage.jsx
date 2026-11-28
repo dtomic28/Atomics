@@ -15,6 +15,7 @@ import LabControls from '../components/LabControls.jsx'
 import LabMenu from '../components/LabMenu.jsx'
 import LabResultInfobox from '../components/LabResultInfobox.jsx'
 import Shelf from '../components/Shelf.jsx'
+import MissionsIsland from '../components/MissionsIsland.jsx'
 import { useGame } from '../context/useGame.js'
 import { useLearning } from '../context/LearningProvider.jsx'
 import { dropPosition } from '../logic/dropPosition.js'
@@ -246,6 +247,7 @@ function SandboxPage() {
                         locked={!allUnlocked && visibleReagents.length === 0}
                     />
                     </div>
+                    {mode === 'challenge' && <MissionsIsland />}
                     <TrashButton isDragging={dragged !== null} />
                     <ProgressBar />
                     <JournalButton

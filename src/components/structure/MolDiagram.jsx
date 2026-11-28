@@ -77,8 +77,9 @@ function BondLines({ from, to, order, dots, polar }) {
  *   bondsAsDots     – shared pairs drawn as dots instead of lines (pure Lewis notation)
  *   showPartial     – δ+ / δ− from electronegativity differences
  *   highlight       – index of an atom to emphasise (e.g. the centre shown in the shape view)
+ *   atomColour      – optional (index) => CSS colour for a disc behind an atom (carbon types)
  */
-function MolDiagram({ analysis, showLonePairs = true, bondsAsDots = false, showPartial = false, highlight = null, title }) {
+function MolDiagram({ analysis, showLonePairs = true, bondsAsDots = false, showPartial = false, highlight = null, atomColour, title }) {
   const { graph, lewis } = analysis
   const points = scaled(analysis.layout, graph.bonds)
   const box = viewBox(points)
@@ -124,6 +125,7 @@ function MolDiagram({ analysis, showLonePairs = true, bondsAsDots = false, showP
         return (
           <g key={i} className={`mol__atom${highlight === i ? ' mol__atom--highlight' : ''}`}>
             {highlight === i && <circle className="mol__halo" cx={p.x} cy={p.y} r={15} />}
+            {atomColour?.(i) && <circle cx={p.x} cy={p.y} r={14} style={{ fill: atomColour(i), opacity: 0.35 }} />}
             <text x={p.x} y={p.y} className="mol__symbol">
               {atom.symbol}
             </text>

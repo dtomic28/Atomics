@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Intro from './pages/Intro.jsx'
 import SandboxPage from './pages/SandboxPage.jsx'
+import MissionTracker from './components/MissionTracker.jsx'
 import './App.css'
 
 // Exercise pages are loaded on demand: the lab (the first screen after the intro) stays in the main
@@ -9,6 +10,8 @@ import './App.css'
 const EquationsPage = lazy(() => import('./pages/EquationsPage.jsx'))
 const StoichiometryPage = lazy(() => import('./pages/StoichiometryPage.jsx'))
 const StructurePage = lazy(() => import('./pages/StructurePage.jsx'))
+const OrganicPage = lazy(() => import('./pages/OrganicPage.jsx'))
+const MissionsPage = lazy(() => import('./pages/MissionsPage.jsx'))
 
 function App() {
   return (
@@ -19,7 +22,10 @@ function App() {
         <Route path="/enacbe" element={<EquationsPage />} />
         <Route path="/naloge" element={<StoichiometryPage />} />
         <Route path="/zgradba" element={<StructurePage />} />
+        <Route path="/organska" element={<OrganicPage />} />
+        <Route path="/misije" element={<MissionsPage />} />
       </Routes>
+      <MissionTracker />
     </Suspense>
   )
 }

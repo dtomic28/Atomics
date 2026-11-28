@@ -4,7 +4,7 @@ import { parseSmiles } from '../structure/smiles.ts'
 import { canonicalCode } from './canonical.ts'
 import { isomers } from './enumerate.ts'
 import { nameOrganic } from './iupac.ts'
-import { carbonType, skeletonCounts, skeletonOf } from './skeleton.ts'
+import { carbonType, skeletonCounts, skeletonOf, withHydrogens as withH } from './skeleton.ts'
 
 const sk = (smiles: string) => skeletonOf(parseSmiles(smiles))
 const name = (smiles: string) => nameOrganic(sk(smiles))?.name
@@ -195,4 +195,23 @@ test('substitucija: vsi monohalogenirani izomeri; eliminacija: Zajcevo pravilo',
   assert.deepEqual(fromEthanol.products.map((p) => p.name), ['eten'])
   assert.equal(fromEthanol.byProduct, 'H2O')
   assert.equal(elimination(sk('CC')), null)
+})
+
+import { organicLayout } from './layout.ts'
+
+test('učbeniška razporeditev: glavna veriga vodoravno, nobena atoma se ne prekrivata', () => {
+  for (const n of [4, 5, 6, 7]) {
+    for (const g of isomers('alkan', n)) {
+      const full = withH(g)
+      const chain = nameOrganic(g)!.mainChain
+      const points = organicLayout(full, chain)
+      chain.forEach((atom, k) => assert.deepEqual(points[atom], { x: k, y: 0 }))
+      for (let i = 0; i < points.length; i++) {
+        for (let j = i + 1; j < points.length; j++) {
+          const d = Math.hypot(points[i]!.x - points[j]!.x, points[i]!.y - points[j]!.y)
+          assert.ok(d > 0.3, `${nameOrganic(g)!.name}: atoma ${i} in ${j} se prekrivata`)
+        }
+      }
+    }
+  }
 })
