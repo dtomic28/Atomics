@@ -371,7 +371,8 @@ function ReactionsTab() {
           <p className="formula reaction__equation">
             {prettyFormula(rationalOf(reactant))}
             {reagentText && ` + ${prettyFormula(reagentText)}`} <span className="reaction__arrow">→{reaction.conditions && <small>{reaction.conditions}</small>}</span>{' '}
-            {reaction.products.map((p) => prettyFormula(rationalOf(p.skeleton))).join(' + ')}
+            {/* The equation shows the main product(s); a minor product of a mixture is in its own card. */}
+            {reaction.products.filter((p) => p.major).map((p) => prettyFormula(rationalOf(p.skeleton))).join(' / ')}
             {reaction.byProduct && ` + ${prettyFormula(reaction.byProduct)}`}
           </p>
           <p className="feedback feedback--info">{reaction.explanation}</p>
