@@ -1,0 +1,137 @@
+.ptable {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-template-rows: repeat(7, auto) 10px repeat(2, auto);
+  gap: 2px;
+  width: 100%;
+  min-width: 520px;
+}
+
+.ptable__cell {
+  aspect-ratio: 1;
+  padding: 1px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  line-height: 1;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+button.ptable__cell {
+  cursor: pointer;
+}
+
+button.ptable__cell:hover,
+button.ptable__cell:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+/* The f-block rows sit below a small gap (grid row 8). */
+.ptable > :nth-child(n) {
+  min-width: 0;
+}
+
+.ptable__z {
+  font-size: 0.5rem;
+  color: var(--color-text-muted);
+}
+
+.ptable__symbol {
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ptable__cell--inactive {
+  color: var(--color-locked);
+  background-color: #f4f4f1;
+}
+
+.ptable__cell--alkali {
+  background-color: #fde2cf;
+}
+.ptable__cell--alkaline {
+  background-color: #fdf0c8;
+}
+.ptable__cell--transition {
+  background-color: #e6e3f8;
+}
+.ptable__cell--metal {
+  background-color: #dfeee2;
+}
+.ptable__cell--metalloid {
+  background-color: #d9f1ef;
+}
+.ptable__cell--nonmetal {
+  background-color: #dbeafe;
+}
+.ptable__cell--halogen {
+  background-color: #e2f5d4;
+}
+.ptable__cell--noble {
+  background-color: #f6dff2;
+}
+.ptable__cell--actinoid {
+  background-color: #f1e3d3;
+}
+
+.ptable__cell--game {
+  box-shadow: inset 0 -3px 0 var(--color-primary);
+}
+
+.ptable__cell--selected {
+  border: 2px solid var(--color-text);
+}
+
+.ptable__marker {
+  font-size: 0.5rem;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.element-card__head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.element-card__symbol {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.element-card__data {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+}
+
+.element-card__data dt {
+  color: var(--color-text-muted);
+}
+
+.element-card__data dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ptable-wrap {
+  overflow-x: auto;
+}

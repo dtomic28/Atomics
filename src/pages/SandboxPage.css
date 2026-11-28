@@ -64,3 +64,75 @@
     display: none;
   }
 }
+
+/* The atom bar sits between the left column (menu, conditions, shelf) and the right islands
+   (periodic table, missions); with 12 atoms it may wrap onto two rows on narrower screens. */
+.sandbox-page .island.atom-bar {
+  left: 300px;
+  right: 290px;
+  transform: none;
+  max-width: none;
+  justify-content: center;
+}
+
+.sandbox-page .atom-bar__row {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 1300px) {
+  .sandbox-page .atom-chip {
+    width: 46px;
+    height: 46px;
+    font-size: 1rem;
+  }
+}
+
+/* Phones: menu top-left, periodic table top-right, atoms as a full-width strip below them,
+   compact conditions under the strip; the inventory is hidden (the journal still lists everything). */
+@media (max-width: 760px) {
+  .sandbox-page .island.atom-bar {
+    left: 12px;
+    right: 12px;
+    top: 136px;
+    padding: 6px 8px;
+  }
+  .sandbox-page .atom-bar__row {
+    gap: 6px;
+  }
+  .sandbox-page .atom-chip {
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+  .lab-column {
+    top: 12px;
+    bottom: auto;
+    width: 170px;
+  }
+  .lab-column > .lab-controls {
+    position: fixed;
+    top: 262px;
+    left: 12px;
+    width: 170px;
+    padding: 8px 10px;
+  }
+  .lab-controls__note,
+  .lab-controls__slider {
+    display: none;
+  }
+  .lab-controls .lab-btn {
+    padding: 3px 6px;
+    font-size: 0.72rem;
+  }
+  .lab-menu .seg__option {
+    padding: 4px 6px;
+    font-size: 0.75rem;
+  }
+  .island.periodic-bar__toggle {
+    top: 12px;
+    right: 12px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+}

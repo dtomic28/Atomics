@@ -1,0 +1,54 @@
+.tutorial {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgb(31 31 31 / 0.35);
+}
+
+.tutorial__card {
+  width: 440px;
+  max-width: 100%;
+  padding: 20px 22px;
+  border: 2px solid var(--color-border);
+  border-radius: 18px;
+  background-color: var(--color-surface);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.2);
+  line-height: 1.5;
+}
+
+.tutorial__card h2 {
+  margin: 4px 0 8px;
+  font-size: 1.3rem;
+}
+
+.tutorial__progress {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.tutorial__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tutorial__spacer {
+  flex: 1;
+}
+
+.lab-btn--primary {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.lab-btn--primary:hover {
+  background-color: var(--color-primary-hover);
+}

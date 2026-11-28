@@ -342,3 +342,61 @@ select.field {
   height: 100%;
   background-color: #30a46c;
 }
+
+/* Shared by structure, organic and periodic-table views (lazy pages load their own CSS). */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.legend__dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.orbital {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.orbital__label {
+  margin-right: 4px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.orbital__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  border: 1.5px solid var(--color-border);
+  margin-left: -1.5px;
+  font-size: 0.8rem;
+  letter-spacing: -2px;
+}
+
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+

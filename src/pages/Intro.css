@@ -154,3 +154,32 @@
     animation: none;
   }
 }
+
+.intro-links {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.intro-links a {
+  padding: 8px 12px;
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.intro-links a:hover,
+.intro-links a:focus-visible {
+  background-color: var(--color-kovina);
+}
+
+@media (max-width: 640px) {
+  .intro-title {
+    font-size: 36px;
+  }
+}

@@ -16,6 +16,8 @@ import LabMenu from '../components/LabMenu.jsx'
 import LabResultInfobox from '../components/LabResultInfobox.jsx'
 import Shelf from '../components/Shelf.jsx'
 import MissionsIsland from '../components/MissionsIsland.jsx'
+import PeriodicBar from '../components/PeriodicBar.jsx'
+import Tutorial from '../components/Tutorial.jsx'
 import { useGame } from '../context/useGame.js'
 import { useLearning } from '../context/LearningProvider.jsx'
 import { dropPosition } from '../logic/dropPosition.js'
@@ -247,6 +249,7 @@ function SandboxPage() {
                         locked={!allUnlocked && visibleReagents.length === 0}
                     />
                     </div>
+                    <PeriodicBar gameAtoms={atoms.map((a) => a.symbol)} />
                     {mode === 'challenge' && <MissionsIsland />}
                     <TrashButton isDragging={dragged !== null} />
                     <ProgressBar />
@@ -300,6 +303,8 @@ function SandboxPage() {
                     onClose={dismissResult}
                 />
             )}
+
+            <Tutorial />
 
             {journalOpen && (
                 <Journal

@@ -12,6 +12,8 @@ const StoichiometryPage = lazy(() => import('./pages/StoichiometryPage.jsx'))
 const StructurePage = lazy(() => import('./pages/StructurePage.jsx'))
 const OrganicPage = lazy(() => import('./pages/OrganicPage.jsx'))
 const MissionsPage = lazy(() => import('./pages/MissionsPage.jsx'))
+const NamesPage = lazy(() => import('./pages/NamesPage.jsx'))
+const PeriodicTablePage = lazy(() => import('./pages/PeriodicTablePage.jsx'))
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
         <Route path="/zgradba" element={<StructurePage />} />
         <Route path="/organska" element={<OrganicPage />} />
         <Route path="/misije" element={<MissionsPage />} />
+        <Route path="/imena" element={<NamesPage />} />
+        <Route path="/periodni-sistem" element={<PeriodicTablePage />} />
       </Routes>
       <MissionTracker />
     </Suspense>

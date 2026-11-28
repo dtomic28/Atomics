@@ -1,0 +1,41 @@
+.island.periodic-bar__toggle {
+  top: 24px;
+  right: 24px;
+  z-index: 7;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.periodic-bar__toggle:focus-visible {
+  outline: 3px solid var(--canvas-border-active);
+}
+
+.island.periodic-bar {
+  top: 124px;
+  left: 300px;
+  right: 24px;
+  z-index: 8;
+  max-height: calc(100vh - 160px);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(520px, 2fr) minmax(240px, 1fr);
+  gap: 16px;
+  padding: 14px;
+}
+
+.periodic-bar__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+@media (max-width: 1100px) {
+  .island.periodic-bar {
+    left: 12px;
+    right: 12px;
+    grid-template-columns: 1fr;
+  }
+}

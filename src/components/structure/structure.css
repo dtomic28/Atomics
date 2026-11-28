@@ -67,23 +67,6 @@
   stroke-width: 2;
 }
 
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
-}
-
-.legend__dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 5px;
-  border-radius: 50%;
-  vertical-align: middle;
-}
-
 /* --- ShapeView --- */
 .shape {
   margin: 0;

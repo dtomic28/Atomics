@@ -3,11 +3,24 @@ import { formatEquation } from '../logic/combine.js'
 import { getFeatured, getSubstance, recipes } from '../logic/gameData.js'
 import FeaturedContent from './FeaturedContent.jsx'
 import MoleculePreview from './MoleculePreview.jsx'
+import { Link } from 'react-router-dom'
+import structures from '../data/structures.json'
 import './SubstanceDetails.css'
 
 const RECIPE_TYPE_LABEL = {
   elementary: 'elementarna (dejanski trk delcev)',
   net: 'neto (poenostavljena šolska reakcija)',
+  lab: 'laboratorijska (z urejeno enačbo in pogoji)',
+}
+
+// Link to the electron view (Lewis structure, polarity, VSEPR) for substances with a structure.
+function StructureLink({ id }) {
+  if (!structures[id]) return null
+  return (
+    <Link className="substance-details__structure-link" to={`/zgradba?snov=${encodeURIComponent(id)}`}>
+      Elektronska zgradba, polarnost in oblika →
+    </Link>
+  )
 }
 
 // Prvi recept, ki ustvari to snov kot glavni produkt (sicer katerikoli, ki jo vsebuje).
@@ -62,6 +75,7 @@ function SubstanceDetails({ substance, discoveredAt }) {
         {head}
         {equation && <p className="substance-details__equation">{equation}</p>}
         {discoveredLabel && <p className="substance-details__discovered">Odkrito {discoveredLabel}</p>}
+        <StructureLink id={substance.id} />
         <div className="substance-details__featured">
           <FeaturedContent featured={featured} stacked />
         </div>
@@ -89,6 +103,7 @@ function SubstanceDetails({ substance, discoveredAt }) {
       {substance.description && (
         <p className="substance-details__description">{substance.description}</p>
       )}
+      <StructureLink id={substance.id} />
     </div>
   )
 }

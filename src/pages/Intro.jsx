@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import './Intro.css'
 
 // Lebdeči okrasni krogci. Pozicije v % od roba, da se prilagajajo širini.
@@ -56,8 +56,8 @@ function Intro() {
       </div>
 
       <main className="intro-content">
-        <p className="intro-overline">Učna igra za 8. razred</p>
-        <h1 className="intro-title">Kemija – uvod v molekule in elemente</h1>
+        <p className="intro-overline">Učna igra za gimnazijo</p>
+        <h1 className="intro-title">Kemija – od atomov do organskih reakcij</h1>
         <p className="intro-group">
           <span className="intro-group-line" aria-hidden="true" />
           Atomics
@@ -68,8 +68,16 @@ function Intro() {
           className="intro-button"
           onClick={() => navigate('/sandbox')}
         >
-          Začetek <span aria-hidden="true">→</span>
+          V laboratorij <span aria-hidden="true">→</span>
         </button>
+        <nav className="intro-links" aria-label="Vaje">
+          <Link to="/enacbe">Urejanje enačb</Link>
+          <Link to="/naloge">Računske naloge</Link>
+          <Link to="/zgradba">Zgradba molekul</Link>
+          <Link to="/organska">Ogljikovodiki</Link>
+          <Link to="/imena">Imena spojin</Link>
+          <Link to="/periodni-sistem">Periodni sistem</Link>
+        </nav>
       </main>
     </div>
   )
