@@ -79,6 +79,6 @@ test('stopnje nosijo podatke o odklepanju atomov', () => {
     ['H', 'O', 'N', 'Cl'],
     ['C'],
     ['Na', 'Mg', 'Ca'],
-    ['S'],
+    ['S', 'F', 'K', 'Fe'],
   ])
 })

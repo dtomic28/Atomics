@@ -25,3 +25,42 @@
   border-radius: 18px;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.08);
 }
+
+/* Left column of the lab: menu, conditions and the inventory stack without overlapping.
+   It stops above the trash button (bottom-left) and lets the inventory list scroll. */
+.lab-column {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  bottom: 104px;
+  z-index: 6;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.lab-column > .island {
+  position: static;
+  width: auto;
+  max-height: none;
+  pointer-events: auto;
+  flex-shrink: 0;
+}
+
+.lab-column > .shelf {
+  flex-shrink: 1;
+  min-height: 90px;
+}
+
+@media (max-width: 760px) {
+  .lab-column {
+    width: 210px;
+    left: 12px;
+    top: 12px;
+  }
+  .lab-column > .shelf {
+    display: none;
+  }
+}

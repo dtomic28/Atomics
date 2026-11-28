@@ -171,3 +171,41 @@
     animation: none;
   }
 }
+
+/* Lab results (gimnazija): unmet conditions, heat effects and follow-up reactions. */
+.infobox--conditions {
+  border-color: #c99a06;
+}
+
+.infobox--conditions .infobox-eyebrow {
+  background-color: #fff3c4;
+  color: #8a6100;
+}
+
+.infobox-lab-line {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.infobox-lab-line--hot {
+  color: #a12a1d;
+}
+
+.infobox-lab-line--cold {
+  color: #1d4a8f;
+}
+
+.infobox-lab-line--follow {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background-color: #f1efe8;
+}
+
+.infobox-lab-title {
+  color: var(--color-text);
+}
+
+.infobox-lab-title--wait {
+  color: #8a6100;
+}

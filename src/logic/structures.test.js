@@ -53,13 +53,20 @@ for (const [id, { atoms, bonds }] of Object.entries(structures)) {
   })
 }
 
-test('vsaka snov in vmesni delec ima zgradbo', () => {
-  const missing = molecules.substances.map((s) => s.id).filter((id) => !structures[id])
+// Substances containing elements that are not sandbox atoms (Ba, V) are drawn as a labelled circle.
+const drawable = (substance) => Object.keys(parseFormula(substance.formula)).every((symbol) => atomTypes.has(symbol))
+
+test('vsaka snov in vmesni delec iz atomov igre ima zgradbo', () => {
+  const missing = molecules.substances.filter(drawable).map((s) => s.id).filter((id) => !structures[id])
   assert.deepEqual(missing, [])
+  assert.deepEqual(
+    molecules.substances.filter((s) => !drawable(s)).map((s) => s.id),
+    ['V2O5', 'Ba(OH)2', 'BaCl2'],
+  )
 })
 
 test('ionske spojine so nevtralne, kovalentne pa brez nabojev', () => {
-  for (const substance of molecules.substances) {
+  for (const substance of molecules.substances.filter(drawable)) {
     const charges = structures[substance.id].atoms.map((atom) => CHARGE_VALUES[atom.charge] ?? 0)
     if (substance.bond === 'ionic') {
       assert.equal(charges.reduce((sum, charge) => sum + charge, 0), 0, substance.id)

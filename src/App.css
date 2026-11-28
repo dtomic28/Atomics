@@ -20,3 +20,9 @@
   padding: 0 32px 32px;
   min-height: 0;
 }
+
+.page-loading {
+  padding: 40px;
+  text-align: center;
+  color: var(--color-text-muted);
+}

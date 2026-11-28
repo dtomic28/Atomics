@@ -2,6 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createCombiner, recipeKey } from './combine.js'
+import { balance } from '../chem/balance.ts'
+import { DEFAULT_LAB } from '../chem/conditions.ts'
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const atoms = load('../data/atoms.json')
@@ -13,7 +15,7 @@ const data = {
   rejections: molecules.rejections,
   rejectionDefaults: molecules.rejectionDefaults,
 }
-const { combine, explainRejection, allSubstances, isFragment, countsInProgress } =
+const { combine, react, explainRejection, allSubstances, isFragment, isCatalyst, countsInProgress } =
   createCombiner(data)
 const ids = (result) => result.products.map((p) => p.id)
 
@@ -67,7 +69,10 @@ test('countAtoms pravilno prešteje atome, tudi z oklepaji', () => {
 })
 
 test('vsak recept ohranja atome (zakon o ohranitvi mase)', () => {
-  for (const { reactants, products } of molecules.recipes) {
+  // Laboratory recipes (type 'lab') with two items on the canvas cannot always show the full
+  // stoichiometry (N2 + 3 H2 → 2 NH3); they carry a balanced equation instead, checked below.
+  for (const { reactants, products, balanced: equation } of molecules.recipes) {
+    if (equation && JSON.stringify(sumAtoms(products)) !== JSON.stringify(sumAtoms(reactants))) continue
     assert.deepEqual(
       sumAtoms(products),
       sumAtoms(reactants),
@@ -76,9 +81,21 @@ test('vsak recept ohranja atome (zakon o ohranitvi mase)', () => {
   }
 })
 
-test('v igri je 46 receptov z veljavnim tipom', () => {
-  assert.equal(molecules.recipes.length, 46)
-  for (const r of molecules.recipes) assert.ok(['elementary', 'net'].includes(r.type), r.reactants.join('+'))
+test('recepti z urejeno enačbo (balanced) se dajo urediti in se ujemajo z reaktanti in produkti', () => {
+  const ascii = (id) => id
+  for (const recipe of molecules.recipes.filter((r) => r.balanced)) {
+    const result = balance(recipe.balanced)
+    assert.ok(result.ok, recipe.balanced)
+    const species = new Set([...result.equation.reactants, ...result.equation.products].map((s) => s.formula))
+    const onCanvas = new Set([...recipe.reactants, ...recipe.products].map(ascii))
+    for (const formula of species) assert.ok(onCanvas.has(formula), `${recipe.balanced}: ${formula}`)
+  }
+})
+
+test('v igri je 59 receptov z veljavnim tipom', () => {
+  // 46 original recipes + 13 for gimnazija (new atoms F, K, Fe and laboratory reactions with conditions).
+  assert.equal(molecules.recipes.length, 59)
+  for (const r of molecules.recipes) assert.ok(['elementary', 'net', 'lab'].includes(r.type), r.reactants.join('+'))
 })
 
 test('recipeKey ni odvisen od vrstnega reda', () => {
@@ -115,7 +132,9 @@ test('metan in amoniak se gradita z dodajanjem vodika', () => {
 test('ostanki: C + O₂ → CO + O, Mg + O₂ → MgO + O, H₂ + Cl₂ → HCl + HCl', () => {
   assert.deepEqual(ids(combine('C', 'O2')), ['CO', 'O'])
   assert.deepEqual(ids(combine('Mg', 'O2')), ['MgO', 'O'])
-  assert.deepEqual(ids(combine('H2', 'Cl2')), ['HCl', 'HCl'])
+  // H2 + Cl2 now needs light (conditions.light); in the dark nothing happens.
+  assert.equal(combine('H2', 'Cl2'), null)
+  assert.deepEqual(ids(combine('H2', 'Cl2', { ...DEFAULT_LAB, light: true })), ['HCl', 'HCl'])
   assert.equal(combine('Mg', 'O2').type, 'net')
 })
 
@@ -183,15 +202,20 @@ test('vsaka snov ima vsa polja za infoboks (fragmenti za mini infoboks)', () => 
   }
 })
 
-test('vsako snov in fragment je mogoče odkriti iz atomov', () => {
-  const reachable = reachableFrom(atoms.map((a) => a.symbol))
+// Shelf reagents (ethanol, V2O5 …) are starting materials like atoms.
+const reagents = molecules.substances.filter((s) => s.reagent).map((s) => s.id)
+
+test('vsako snov in fragment je mogoče odkriti iz atomov in reagentov s police', () => {
+  const reachable = reachableFrom([...atoms.map((a) => a.symbol), ...reagents])
   const missing = allSubstances.filter((s) => !reachable.has(s.id)).map((s) => s.id)
   assert.deepEqual(missing, [])
 })
 
 test('vsako snov stopnje N je mogoče odkriti z atomi, odklenjenimi do stopnje N', () => {
   for (const level of [1, 2, 3, 4]) {
-    const reachable = reachableFrom(atoms.filter((a) => a.unlockLevel <= level).map((a) => a.symbol))
+    // Reagents are on the shelf from stage 4 on (together with F, K and Fe).
+    const start = atoms.filter((a) => a.unlockLevel <= level).map((a) => a.symbol)
+    const reachable = reachableFrom(level >= 4 ? [...start, ...reagents] : start)
     for (const s of allSubstances.filter((s) => s.level === level)) {
       assert.ok(reachable.has(s.id), `${s.id} ni dosegljiv na stopnji ${level}`)
     }
@@ -206,4 +230,57 @@ test('neveljavni podatki vržejo napako', () => {
   assert.throws(() =>
     createCombiner({ ...data, rejections: [{ reactants: ['H', 'H'], reason: 'x' }] }),
   )
+})
+
+test('pogoji: ista para, različna temperatura → dietil eter (prek vmesnega produkta) ali eten', () => {
+  const at = (temperature) => ({ ...DEFAULT_LAB, temperature })
+  assert.equal(combine('C2H5OH', 'H2SO4'), null)
+  assert.match(explainRejection('C2H5OH', 'H2SO4'), /130 °C/)
+  assert.deepEqual(ids(combine('C2H5OH', 'H2SO4', at(140))), ['C2H5OSO3H', 'H2O'])
+  assert.deepEqual(ids(combine('C2H5OSO3H', 'C2H5OH', at(140))), ['C2H5OC2H5', 'H2SO4'])
+  const ethene = combine('C2H5OH', 'H2SO4', at(170))
+  assert.deepEqual(ids(ethene), ['C2H4', 'H2O', 'H2SO4'])
+  // Ethene is an alkene (double bond), never an alkyne.
+  assert.equal(ethene.product.organicClass, 'alken')
+  assert.equal(ethene.product.bondOrder, 2)
+  // Between the two windows nothing runs, and the hint lists both.
+  assert.equal(combine('C2H5OH', 'H2SO4', at(160)), null)
+  assert.match(explainRejection('C2H5OH', 'H2SO4', at(160)), /dietil eter|etil hidrogensulfat/)
+})
+
+test('pogoji: katalizator se ne porabi, svetloba, Haber-Bosch', () => {
+  const lab = (extra) => ({ ...DEFAULT_LAB, ...extra })
+  assert.equal(combine('N2', 'H2', lab({ temperature: 450 })), null)
+  assert.match(explainRejection('N2', 'H2', lab({ temperature: 450 })), /katalizator \(Fe\)/)
+  const ammonia = combine('N2', 'H2', lab({ temperature: 450, catalysts: ['Fe'] }))
+  assert.deepEqual(ids(ammonia), ['NH3'])
+  assert.equal(ammonia.balanced, 'N2 + H2 -> NH3')
+  assert.deepEqual(ids(combine('SO2', 'O2', lab({ temperature: 420, catalysts: ['V2O5'] }))), ['SO3', 'O'])
+  assert.equal(combine('SO2', 'O2', lab({ temperature: 420 })), null)
+  // Dropping a reactant on the catalyst explains what a catalyst is.
+  assert.match(explainRejection('V2O5', 'SO2'), /katalizator/)
+  assert.equal(isCatalyst('Fe'), true)
+  assert.equal(isCatalyst('H2'), false)
+})
+
+test('pogoji: toplotni učinek je del recepta (eksotermna / endotermna)', () => {
+  assert.equal(combine('CaO', 'H2O').conditions.deltaT, 45)
+  assert.equal(combine('Ba(OH)2', 'NH4Cl').conditions.deltaT, -25)
+  // The follow-up reaction needs heat: at room temperature it waits.
+  assert.equal(react('Ca(OH)2', 'NH4Cl').status, 'unmet')
+  assert.equal(react('Ca(OH)2', 'NH4Cl', { ...DEFAULT_LAB, temperature: 65 }).status, 'ok')
+})
+
+test('nove snovi z novimi atomi F, K, Fe', () => {
+  assert.equal(combine('H', 'F').product.id, 'HF')
+  assert.equal(combine('K', 'Cl').product.id, 'KCl')
+  assert.deepEqual(ids(combine('K', 'Cl2')), ['KCl', 'Cl'])
+  assert.match(explainRejection('K', 'Fe'), /kovinsko mrežo/)
+})
+
+test('dvoumni recepti brez pogojev vržejo napako', () => {
+  const twice = { reactants: ['H', 'H'], products: ['H2'], type: 'elementary' }
+  assert.throws(() => createCombiner({ ...data, recipes: [...molecules.recipes, twice] }), /Podvojen recept/)
+  const sameConditions = { ...twice, reactants: ['C2H5OH', 'H2SO4'], products: ['C2H4', 'H2O', 'H2SO4'], conditions: { minTemp: 165 } }
+  assert.throws(() => createCombiner({ ...data, recipes: [...molecules.recipes, sameConditions] }), /Podvojen recept/)
 })

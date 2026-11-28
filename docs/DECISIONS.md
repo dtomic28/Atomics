@@ -60,3 +60,66 @@ okrnjeni, a delujoči obliki.
     plinom nad vodo), ker dijaki zaokrožujejo molske mase. Napačne odgovore preverim proti tipičnim
     napakam (pozabljeno množinsko razmerje, faktor 1000 pri enotah, prezrt parni tlak vode, °C
     namesto K) in pokažem ciljno usmerjen namig.
+
+## B – prikaz elektronov
+
+12. **Lewisove strukture iz grafa.** Vezi (in njihov red) so podane v podatkih; nevezne elektrone
+    razporedim po učbeniškem postopku (vsi valenčni elektroni − vezni pari, najprej okteti
+    končnih in najbolj elektronegativnih atomov, ostanek na osrednji atom). Tako so pravilni tudi
+    C≡O (formalna naboja −1/+1), nepopolni oktet (BeCl₂, BF₃) in razširjeni oktet (PF₅, SF₆, XeF₂).
+    Prehodnih kovin Lewisove strukture ne prikazujejo (valenčni elektroni pri njih niso eno število).
+13. **Meje polarnosti vezi.** ΔEN < 0,4 nepolarna, 0,4–1,7 polarna kovalentna, > 1,7 ionska, a
+    ionska **le, če je udeležena kovina** (UN str. 46: ionska vez med kovino in nekovino). Brez tega bi
+    bila H–F (ΔEN 1,78) ionska. Meje so v vmesniku označene kot dogovor.
+14. **Polarnost molekul.** Za molekule z enim osrednjim atomom seštejem vektorje dipolov vezi v
+    idealni geometriji VSEPR. Molekule z več središči in polarnimi vezmi označim kot polarne (ne
+    prepoznam npr. simetričnega trans-1,2-dikloroetena; takih molekul v igri ni). Molekule s skoraj
+    nepolarnimi vezmi (ΔEN < 0,4) in neveznimi pari (H₂S) so »šibko polarne«. Izračunana polarnost se
+    ujema s poljem `polarity` vseh obstoječih snovi (test).
+15. **Oblike.** Omejene na seznam UN (str. 48); za 5 in 6 elektronskih skupin z neveznimi pari so
+    poimenovane še gugalnica, T-oblika, kvadratna piramida in kvadratna ravnina. Prikaz je 3D
+    projekcija idealne geometrije (SVG, brez knjižnice), z zornim kotom, izbranim po številu skupin,
+    da se atomi ne prekrivajo.
+16. **Novi atomi.** Dodani F, K in Fe (vsi s seznama elementov iz A); relativne atomske mase so iz
+    skupne datoteke `src/chem/elements.ts` in niso podvojene v `atoms.json`. Fe je hkrati katalizator
+    za Haber-Boschev postopek. Odklenejo se s 4. stopnjo, njihove snovi (HF, F₂, KCl, KF) ne štejejo v
+    napredek x/19, da ostane prvotna igra za 8. razred nespremenjena.
+17. **Vrste formul.** Racionalno formulo izpeljem iz grafa (najdaljša veriga, veje v oklepajih,
+    `=` in `≡` v verigi), skeletno iz grafa brez vodikov na ogljiku. Skeletna formula za anorganske
+    snovi ni smiselna; tedaj se prikaže strukturna z obvestilom. Izbrana vrsta formule je globalna
+    nastavitev (skupna B in C).
+
+## Pogoji reakcij (presečno)
+
+18. **Eno polje `conditions`.** `{minTemp, maxTemp, catalyst, light, deltaT}`. Iz njega se izpelje vse:
+    razpon termometra (najvišji pogoj + 10 %), svetilka (le če jo kakšen recept potrebuje), seznam
+    katalizatorjev in toplotni učinki (`deriveLabMechanics`). `deltaT` sem dodal kot peti ključ, ker
+    naloga zahteva, da eksotermne/endotermne reakcije same spremenijo temperaturo »iz istega polja«.
+19. **Več receptov za isti par.** Isti par lahko ima več različic z različnimi pogoji (etanol + H₂SO₄).
+    Validacija zavrne dve različici brez pogojev ali z enakimi pogoji. Če nobena ne poteče, se izbere
+    najbližja (najmanj neizpolnjenih pogojev, najmanjša temperaturna razlika) za razlago.
+20. **Prikazni recept etanol + H₂SO₄.** Z dvema predmetoma na platnu ni mogoče prikazati
+    2 C₂H₅OH → (C₂H₅)₂O + H₂O, zato sem uporabil dejanski mehanizem: pri 130–155 °C nastane vmesni
+    produkt etil hidrogensulfat, ki z drugim etanolom da dietil eter in obnovi H₂SO₄ (kislina se ne
+    porabi). Nad 165 °C nastanejo eten, voda in H₂SO₄. Med 155 in 165 °C ne poteče nič, razlaga
+    našteje obe okni. Eten ima `organicClass: "alken"` in `bondOrder: 2`; test preverja, da ni alkin.
+21. **Čakajoči pari in nadaljnje reakcije.** Če recept obstaja, pogoji pa ne, par ostane na platnu
+    kot »čakajoč« (oznaka ⏳). Ob spremembi temperature, svetilke, ob postavitvi katalizatorja ali
+    zaradi toplote druge reakcije se čakajoči pari znova preverijo in reakcija steče sama
+    (največ 5 zaporednih, da napaka v podatkih ne povzroči neskončne zanke). Primer: gašenje apna
+    (+45 °C) sproži čakajočo reakcijo Ca(OH)₂ + NH₄Cl (≥ 60 °C), ki sprosti amoniak.
+22. **Katalizator na platnu.** Katalizator mora biti kjerkoli na platnu (platno = reakcijska posoda),
+    ne nujno ob reaktantih; preprosteje za dijake in brez dvoumnosti pri razdalji.
+23. **Recepti z urejeno enačbo.** Laboratorijske reakcije (tip `lab`), ki jih z dvema predmetoma ni
+    mogoče zapisati z ohranitvijo atomov (N₂ + 3 H₂ → 2 NH₃, Ba(OH)₂ + 2 NH₄Cl …), imajo polje
+    `balanced`; test atomov zanje preveri, da se enačba da urediti in da vsebuje iste snovi. Test
+    »vsak recept ohranja atome« velja za vse ostale recepte.
+24. **Spremenjeni obstoječi testi.** H₂ + Cl₂ zdaj potrebuje svetlobo; N₂ + H₂ ni več zavrnitev, ampak
+    recept s pogoji (Fe, ≥ 400 °C), zato v temi pri 20 °C »čaka« s pojasnilom Haber-Boschevega
+    postopka. Test števila receptov (46 → 59), dosegljivosti (reagenti s police so izhodiščne snovi)
+    in zgradb (snovi z Ba ali V, ki nista atoma v igri, so narisane kot krog s formulo) je posodobljen.
+25. **Prosti način namesto stikala »odkleni vse«.** Stikalo za razhroščevanje v vrstici z atomi je
+    nadomeščeno z izbiro načina (prosti/izzivi). Prosti način odklene vse, izzivi ohranijo stopnje
+    prvotne igre. Polica z reagenti se v načinu izzivov odpre, ko so odkrite vse snovi osnovne šole.
+26. **Shranjevanje.** Laboratorij in čakajoči pari se shranjujejo v isti zapis (`atomics:game`,
+    različica 1); starejši zapisi brez teh polj dobijo privzete vrednosti, zato napredek ni izgubljen.

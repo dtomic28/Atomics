@@ -3,8 +3,8 @@ import { useDraggable } from '@dnd-kit/core'
 import atomTypes from '../data/atoms.json'
 import './AtomBar.css'
 
-// Vrstni red atomov v otoku – po stopnjah odklepanja (zadnji je S, ki se odklene na stopnji 4).
-const ATOM_ORDER = ['H', 'O', 'N', 'Cl', 'C', 'Na', 'Mg', 'Ca', 'S']
+// Vrstni red atomov v otoku – po stopnjah odklepanja (S, F, K in Fe se odklenejo na stopnji 4).
+const ATOM_ORDER = ['H', 'O', 'N', 'Cl', 'C', 'Na', 'Mg', 'Ca', 'S', 'F', 'K', 'Fe']
 const orderedAtoms = [
   ...ATOM_ORDER.map((symbol) => atomTypes.find((atom) => atom.symbol === symbol)).filter(Boolean),
   ...atomTypes.filter((atom) => !ATOM_ORDER.includes(atom.symbol)),
@@ -44,8 +44,8 @@ function LockedChip({ symbol, name }) {
 
 // Island z atomi na vrhu zaslona – prikazuje SAMO atome.
 // Odkrite snovi so zdaj v laboratorijskem dnevniku (JournalButton), ne več tukaj.
-// inventory – odklenjeni atomi (odklepajo se po stopnjah); allUnlocked – Toggle "odkleni vse".
-function AtomBar({ inventory = [], allUnlocked = false, onToggleUnlockAll }) {
+// inventory – odklenjeni atomi (odklepajo se po stopnjah); allUnlocked – prosti način (vse odklenjeno).
+function AtomBar({ inventory = [], allUnlocked = false }) {
   // Zaznamo pravkar odklenjene atome (primerjava s prejšnjim inventarjem med izrisom, ne v efektu),
   // da jih kratko poudarimo. inventory dobi novo referenco le ob dejanski spremembi.
   const [prevInventory, setPrevInventory] = useState(inventory)
@@ -67,18 +67,6 @@ function AtomBar({ inventory = [], allUnlocked = false, onToggleUnlockAll }) {
           ),
         )}
       </div>
-
-      {/* Toggle "odkleni vse atome" – ročni bližnjica za odklepanje vseh atomov (npr. za testiranje). */}
-      <span className="atom-bar__divider" aria-hidden="true" />
-      <label className="atom-bar__toggle" title="Odkleni vse atome">
-        <input
-          type="checkbox"
-          checked={allUnlocked}
-          onChange={(event) => onToggleUnlockAll?.(event.target.checked)}
-          aria-label="Odkleni vse atome"
-        />
-        <span className="atom-bar__toggle-track" aria-hidden="true" />
-      </label>
     </div>
   )
 }

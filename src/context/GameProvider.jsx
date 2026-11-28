@@ -5,7 +5,11 @@ import {
   countsInProgress,
   explainRejection,
   getSubstance,
+  isCatalyst,
   isFragment,
+  labMechanics,
+  react,
+  reagents,
   TOTAL_SUBSTANCES,
 } from '../logic/gameData.js'
 import { clearState, loadState, saveState } from '../logic/persistence.js'
@@ -16,9 +20,13 @@ import { ActionTypes, createGameReducer, createInitialState, progressOf } from '
 
 const gameReducer = createGameReducer({
   combine,
+  react,
   atoms,
+  unlockable: reagents.map((r) => r.id),
   isFragment,
+  isCatalyst,
   explainRejection,
+  maxTemperature: labMechanics.temperatureRange[1],
   placeProducts: (params) => placeProducts({ ...params, extentOf: moleculeExtent }),
 })
 
@@ -54,7 +62,7 @@ function GameProvider({ children, initialState }) {
   const value = useMemo(() => {
     const actions = {
       addToCanvas: (substanceId, x, y) =>
-        dispatch({ type: ActionTypes.ADD_TO_CANVAS, substanceId, x, y }),
+        dispatch({ type: ActionTypes.ADD_TO_CANVAS, substanceId, x, y, at: Date.now() }),
       moveOnCanvas: (id, x, y) => dispatch({ type: ActionTypes.MOVE_ON_CANVAS, id, x, y }),
       removeFromCanvas: (id) => dispatch({ type: ActionTypes.REMOVE_FROM_CANVAS, id }),
       clearCanvas: () => dispatch({ type: ActionTypes.CLEAR_CANVAS }),
@@ -63,6 +71,8 @@ function GameProvider({ children, initialState }) {
       dismissResult: () => dispatch({ type: ActionTypes.DISMISS_RESULT }),
       unlockAtom: (symbol) => dispatch({ type: ActionTypes.UNLOCK_ATOM, symbol }),
       setUnlockAll: (value) => dispatch({ type: ActionTypes.SET_UNLOCK_ALL, value }),
+      setTemperature: (temperature) => dispatch({ type: ActionTypes.SET_TEMPERATURE, temperature, at: Date.now() }),
+      setLight: (light) => dispatch({ type: ActionTypes.SET_LIGHT, light, at: Date.now() }),
       // Začni znova: izbriše shranjen napredek in vrne igro na začetek.
       reset: () => {
         clearState(getStorage())
@@ -88,7 +98,10 @@ function GameProvider({ children, initialState }) {
       isUnlocked: (id) => state.inventory.includes(id),
       getSubstance,
       isFragment,
+      isCatalyst,
       explainRejection,
+      labMechanics,
+      reagents,
     }
   }, [state])
 

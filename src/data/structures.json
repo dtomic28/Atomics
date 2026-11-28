@@ -210,5 +210,151 @@
       { "from": 1, "to": 3, "order": 1 },
       { "from": 2, "to": 4, "order": 1 }
     ]
+  },
+  "F2": {
+    "atoms": [{ "symbol": "F", "x": -40, "y": 0 }, { "symbol": "F", "x": 40, "y": 0 }],
+    "bonds": [{ "from": 0, "to": 1, "order": 1 }]
+  },
+  "HF": {
+    "atoms": [{ "symbol": "H", "x": -40, "y": 0 }, { "symbol": "F", "x": 40, "y": 0 }],
+    "bonds": [{ "from": 0, "to": 1, "order": 1 }]
+  },
+  "KCl": {
+    "atoms": [{ "symbol": "K", "charge": "+", "x": -40, "y": 0 }, { "symbol": "Cl", "charge": "-", "x": 40, "y": 0 }],
+    "bonds": []
+  },
+  "KF": {
+    "atoms": [{ "symbol": "K", "charge": "+", "x": -38, "y": 0 }, { "symbol": "F", "charge": "-", "x": 38, "y": 0 }],
+    "bonds": []
+  },
+  "C2H4": {
+    "atoms": [
+      { "symbol": "C", "x": -40, "y": 0 },
+      { "symbol": "C", "x": 40, "y": 0 },
+      { "symbol": "H", "x": -88, "y": -62 },
+      { "symbol": "H", "x": -88, "y": 62 },
+      { "symbol": "H", "x": 88, "y": -62 },
+      { "symbol": "H", "x": 88, "y": 62 }
+    ],
+    "bonds": [
+      { "from": 0, "to": 1, "order": 2 },
+      { "from": 0, "to": 2, "order": 1 },
+      { "from": 0, "to": 3, "order": 1 },
+      { "from": 1, "to": 4, "order": 1 },
+      { "from": 1, "to": 5, "order": 1 }
+    ]
+  },
+  "C2H5OH": {
+    "atoms": [
+      { "symbol": "C", "x": -70, "y": 10 },
+      { "symbol": "C", "x": 10, "y": 10 },
+      { "symbol": "O", "x": 80, "y": -30 },
+      { "symbol": "H", "x": -70, "y": -70 },
+      { "symbol": "H", "x": -150, "y": 10 },
+      { "symbol": "H", "x": -70, "y": 90 },
+      { "symbol": "H", "x": 10, "y": -70 },
+      { "symbol": "H", "x": 10, "y": 90 },
+      { "symbol": "H", "x": 150, "y": 10 }
+    ],
+    "bonds": [
+      { "from": 0, "to": 1, "order": 1 },
+      { "from": 1, "to": 2, "order": 1 },
+      { "from": 0, "to": 3, "order": 1 },
+      { "from": 0, "to": 4, "order": 1 },
+      { "from": 0, "to": 5, "order": 1 },
+      { "from": 1, "to": 6, "order": 1 },
+      { "from": 1, "to": 7, "order": 1 },
+      { "from": 2, "to": 8, "order": 1 }
+    ]
+  },
+  "C2H5OC2H5": {
+    "atoms": [
+      { "symbol": "C", "x": 92, "y": 71 },
+      { "symbol": "C", "x": 92, "y": -11 },
+      { "symbol": "O", "x": 10, "y": -11 },
+      { "symbol": "C", "x": -31, "y": -82 },
+      { "symbol": "C", "x": -103, "y": -41 },
+      { "symbol": "H", "x": 174, "y": 71 },
+      { "symbol": "H", "x": 92, "y": 153 },
+      { "symbol": "H", "x": 10, "y": 71 },
+      { "symbol": "H", "x": 92, "y": -93 },
+      { "symbol": "H", "x": 174, "y": -11 },
+      { "symbol": "H", "x": -72, "y": -153 },
+      { "symbol": "H", "x": 40, "y": -123 },
+      { "symbol": "H", "x": -62, "y": 30 },
+      { "symbol": "H", "x": -174, "y": 0 },
+      { "symbol": "H", "x": -143, "y": -112 }
+    ],
+    "bonds": [
+      { "from": 0, "to": 1, "order": 1 },
+      { "from": 1, "to": 2, "order": 1 },
+      { "from": 2, "to": 3, "order": 1 },
+      { "from": 3, "to": 4, "order": 1 },
+      { "from": 0, "to": 5, "order": 1 },
+      { "from": 0, "to": 6, "order": 1 },
+      { "from": 0, "to": 7, "order": 1 },
+      { "from": 1, "to": 8, "order": 1 },
+      { "from": 1, "to": 9, "order": 1 },
+      { "from": 3, "to": 10, "order": 1 },
+      { "from": 3, "to": 11, "order": 1 },
+      { "from": 4, "to": 12, "order": 1 },
+      { "from": 4, "to": 13, "order": 1 },
+      { "from": 4, "to": 14, "order": 1 }
+    ]
+  },
+  "C2H5OSO3H": {
+    "atoms": [
+      { "symbol": "C", "x": 56, "y": 71 },
+      { "symbol": "C", "x": 56, "y": -11 },
+      { "symbol": "O", "x": -26, "y": -11 },
+      { "symbol": "S", "x": -67, "y": -82 },
+      { "symbol": "O", "x": -138, "y": -41 },
+      { "symbol": "O", "x": -108, "y": -153 },
+      { "symbol": "O", "x": 4, "y": -123 },
+      { "symbol": "H", "x": 138, "y": 71 },
+      { "symbol": "H", "x": 56, "y": 153 },
+      { "symbol": "H", "x": -26, "y": 71 },
+      { "symbol": "H", "x": 56, "y": -93 },
+      { "symbol": "H", "x": 138, "y": -11 },
+      { "symbol": "H", "x": 60, "y": -175 }
+    ],
+    "bonds": [
+      { "from": 0, "to": 1, "order": 1 },
+      { "from": 1, "to": 2, "order": 1 },
+      { "from": 2, "to": 3, "order": 1 },
+      { "from": 3, "to": 4, "order": 2 },
+      { "from": 3, "to": 5, "order": 2 },
+      { "from": 3, "to": 6, "order": 1 },
+      { "from": 0, "to": 7, "order": 1 },
+      { "from": 0, "to": 8, "order": 1 },
+      { "from": 0, "to": 9, "order": 1 },
+      { "from": 1, "to": 10, "order": 1 },
+      { "from": 1, "to": 11, "order": 1 },
+      { "from": 6, "to": 12, "order": 1 }
+    ]
+  },
+  "CaCl2": {
+    "atoms": [
+      { "symbol": "Ca", "charge": "2+", "x": 0, "y": 0 },
+      { "symbol": "Cl", "charge": "-", "x": -78, "y": 0 },
+      { "symbol": "Cl", "charge": "-", "x": 78, "y": 0 }
+    ],
+    "bonds": []
+  },
+  "NH4Cl": {
+    "atoms": [
+      { "symbol": "N", "charge": "+", "x": -40, "y": 0 },
+      { "symbol": "H", "x": -40, "y": -72 },
+      { "symbol": "H", "x": -40, "y": 72 },
+      { "symbol": "H", "x": -112, "y": 0 },
+      { "symbol": "H", "x": 20, "y": -40 },
+      { "symbol": "Cl", "charge": "-", "x": 100, "y": 20 }
+    ],
+    "bonds": [
+      { "from": 0, "to": 1, "order": 1 },
+      { "from": 0, "to": 2, "order": 1 },
+      { "from": 0, "to": 3, "order": 1 },
+      { "from": 0, "to": 4, "order": 1 }
+    ]
   }
 }

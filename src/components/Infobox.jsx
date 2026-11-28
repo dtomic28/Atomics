@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { describeBond } from '../logic/describeSubstance.js'
+import { LabNotes } from './LabResultInfobox.jsx'
 import './Infobox.css'
 
 const VARIANT_LABEL = {
@@ -29,7 +30,7 @@ function InfoRow({ label, value }) {
 // Float island (desna sredina) ob uspešni novi združitvi. NI modalno okno, platno ostane uporabno.
 // Prikazuje samo osnovne podatke; vse ostalo (enačba, polarnost ...) je v laboratorijskem dnevniku.
 // substance – objekt iz getSubstance(); variant – 'discovery' | 'known' | 'detail'.
-function Infobox({ substance, variant = 'discovery', onClose }) {
+function Infobox({ substance, variant = 'discovery', result, onClose }) {
   useEffect(() => {
     const onKey = (event) => {
       if (event.key === 'Escape') onClose()
@@ -68,6 +69,8 @@ function Infobox({ substance, variant = 'discovery', onClose }) {
           <InfoRow label="Kje najdemo" value={substance.foundIn} />
           <InfoRow label="Uporaba" value={substance.uses} />
         </div>
+        {result && <LabNotes result={result} />}
+        {result?.note && result.recipeType === 'lab' && <p className="infobox-lab-line">{result.note}</p>}
       </section>
     </div>
   )

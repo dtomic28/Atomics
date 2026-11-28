@@ -249,3 +249,13 @@ export function describeSystem(equation: ParsedEquation, rows: readonly Conserva
   }
   return rows.map((row) => `${row.label}: ${side(row.counts, 0, n)} = ${side(row.counts, n, row.counts.length)}`)
 }
+
+/**
+ * A balanced equation for display from its unbalanced (or balanced) text, e.g. "N2 + H2 -> NH3" →
+ * "N₂ + 3 H₂ → 2 NH₃". Returns null if it cannot be balanced. `pretty` formats each formula.
+ */
+export function displayBalanced(text: string | null | undefined, pretty: (formula: string) => string = (f) => f): string | null {
+  if (!text) return null
+  const result = balance(text)
+  return result.ok ? formatBalanced(result.equation, result.coefficients, pretty) : null
+}

@@ -258,3 +258,19 @@ body:has(.featured-overlay) .placed-item--lifted {
   stroke-dasharray: 6 6;
   stroke-linecap: round;
 }
+
+/* A pair waiting for its reaction conditions (temperature, light, catalyst). */
+.placed-item--waiting .placed-item__body {
+  outline: 2px dashed #c99a06;
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+
+.placed-item__waiting {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1rem;
+  pointer-events: none;
+}

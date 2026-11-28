@@ -12,6 +12,8 @@ export function serialize(state) {
     inventory: state.inventory,
     discoveries: state.discoveries,
     allUnlocked: state.allUnlocked,
+    lab: state.lab,
+    pending: state.pending,
   })
 }
 
@@ -57,12 +59,23 @@ export function deserialize(raw, { initialState, exists, isFragment }) {
       item && typeof item.id === 'string' && exists(item.substanceId) && isNumber(item.x) && isNumber(item.y),
   )
 
+  // Lab and waiting pairs were added for gimnazija; older saves simply lack them (same version).
+  const savedLab = data.lab ?? {}
+  const lab = {
+    temperature: isNumber(savedLab.temperature) ? savedLab.temperature : (initialState.lab?.temperature ?? 20),
+    light: savedLab.light === true,
+  }
+  const onCanvas = new Set(canvas.map((item) => item.id))
+  const pending = list(data.pending).filter((p) => p && onCanvas.has(p.sourceId) && onCanvas.has(p.targetId))
+
   return {
     ...initialState,
     canvas,
     inventory,
     discoveries,
     allUnlocked: data.allUnlocked === true,
+    lab,
+    pending,
     lastResult: null,
   }
 }

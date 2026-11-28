@@ -7,7 +7,7 @@ import { ActionTypes, createGameReducer, createInitialState, progressOf } from '
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const atoms = load('../data/atoms.json')
 const molecules = load('../data/molecules.json')
-const { combine, explainRejection, isFragment, countsInProgress } = createCombiner({
+const { combine, react, explainRejection, isFragment, isCatalyst, countsInProgress } = createCombiner({
   atoms,
   substances: molecules.substances,
   recipes: molecules.recipes,
@@ -22,6 +22,23 @@ function setup() {
     atoms,
     isFragment,
     explainRejection,
+    createId: () => `id${++n}`,
+  })
+  return { reducer, state: createInitialState(atoms) }
+}
+
+// Reducer with the full lab mechanics (react + catalysts), as GameProvider wires it.
+function labSetup() {
+  let n = 0
+  const reducer = createGameReducer({
+    combine,
+    react,
+    atoms,
+    unlockable: molecules.substances.filter((s) => s.reagent).map((s) => s.id),
+    isFragment,
+    isCatalyst,
+    explainRejection,
+    maxTemperature: 450,
     createId: () => `id${++n}`,
   })
   return { reducer, state: createInitialState(atoms) }
@@ -164,11 +181,12 @@ test('napačna kombinacija pusti platno in vrne razlago', () => {
   })
 })
 
-test('zavrnjena kombinacija N₂ + H₂ vrne posebno razlago', () => {
-  const { reducer } = setup()
+test('N₂ + H₂ brez katalizatorja in pri sobni temperaturi čaka na pogoje (Haber-Bosch)', () => {
+  const { reducer } = labSetup()
   const s = reducer(withCanvas([['a', 'N2'], ['b', 'H2']]), bond('a', 'b'))
-  assert.equal(s.lastResult.type, 'no-recipe')
+  assert.equal(s.lastResult.type, 'conditions-unmet')
   assert.match(s.lastResult.reason, /Haber-Bosch/)
+  assert.deepEqual(s.pending, [{ sourceId: 'a', targetId: 'b' }])
 })
 
 test('nevtralizacija postavi obe snovi na platno', () => {
@@ -199,4 +217,83 @@ test('odklepanje atoma in ponastavitev', () => {
   assert.ok(s.inventory.includes('Mg'))
   assert.equal(reducer(s, { type: ActionTypes.UNLOCK_ATOM, symbol: 'Mg' }), s)
   assert.deepEqual(reducer(s, { type: ActionTypes.RESET }), createInitialState(atoms))
+})
+
+const setTemperature = (temperature) => ({ type: ActionTypes.SET_TEMPERATURE, temperature, at: 9 })
+const ids = (state) => state.canvas.map((i) => i.substanceId)
+
+test('prikaz: etanol + H₂SO₄ – pri 140 °C dietil eter (2 koraka), pri 170 °C eten', () => {
+  const { reducer } = labSetup()
+  // Room temperature: nothing happens, the pair waits.
+  let s = reducer(withCanvas([['e1', 'C2H5OH'], ['k', 'H2SO4'], ['e2', 'C2H5OH', 300, 0]]), bond('e1', 'k'))
+  assert.equal(s.lastResult.type, 'conditions-unmet')
+  // Heating to 140 °C fires the waiting pair: ethyl hydrogen sulfate.
+  s = reducer(s, setTemperature(140))
+  assert.equal(s.lastResult.type, 'lab-reaction')
+  assert.deepEqual(ids(s).sort(), ['C2H5OH', 'C2H5OSO3H', 'H2O'].sort())
+  // The second ethanol gives diethyl ether and gives H2SO4 back.
+  const intermediate = s.canvas.find((i) => i.substanceId === 'C2H5OSO3H').id
+  s = reducer(s, bond('e2', intermediate, 10))
+  assert.ok(ids(s).includes('C2H5OC2H5') && ids(s).includes('H2SO4'))
+  assert.ok(s.discoveries.some((d) => d.id === 'C2H5OC2H5'))
+  // Same substances at 170 °C: ethene.
+  const hot = reducer({ ...withCanvas([['e', 'C2H5OH'], ['k', 'H2SO4']]), lab: { temperature: 170, light: false } }, bond('e', 'k'))
+  assert.deepEqual(ids(hot), ['C2H4', 'H2O', 'H2SO4'])
+})
+
+test('katalizator: Fe na platnu omogoči Haber-Boschev postopek in se ne porabi', () => {
+  const { reducer } = labSetup()
+  let s = { ...withCanvas([['n', 'N2'], ['h', 'H2']]), lab: { temperature: 420, light: false } }
+  s.inventory.push('Fe')
+  s = reducer(s, bond('n', 'h'))
+  assert.equal(s.lastResult.type, 'conditions-unmet')
+  // Placing the catalyst starts the waiting reaction; Fe stays on the canvas.
+  s = reducer(s, { type: ActionTypes.ADD_TO_CANVAS, substanceId: 'Fe', x: 0, y: 0, at: 5 })
+  assert.equal(s.lastResult.type, 'lab-reaction')
+  assert.deepEqual(ids(s).sort(), ['Fe', 'NH3'])
+  assert.deepEqual(s.pending, [])
+})
+
+test('svetloba: H₂ + Cl₂ poteče šele, ko prižgemo svetilko', () => {
+  const { reducer } = labSetup()
+  let s = reducer(withCanvas([['a', 'H2'], ['b', 'Cl2']]), bond('a', 'b'))
+  assert.equal(s.lastResult.type, 'conditions-unmet')
+  s = reducer(s, { type: ActionTypes.SET_LIGHT, light: true })
+  assert.deepEqual(ids(s), ['HCl', 'HCl'])
+})
+
+test('eksotermna reakcija segreje laboratorij in sproži čakajočo reakcijo (nadaljnja reakcija)', () => {
+  const { reducer } = labSetup()
+  // Ca(OH)2 + NH4Cl needs ≥ 60 °C and waits at room temperature.
+  let s = reducer(withCanvas([['c', 'Ca(OH)2'], ['n', 'NH4Cl'], ['o', 'CaO', 300, 0], ['w', 'H2O', 300, 50]]), bond('c', 'n'))
+  assert.equal(s.lastResult.type, 'conditions-unmet')
+  // Slaking lime: +45 °C → 65 °C, which starts the waiting reaction in the same step.
+  s = reducer(s, bond('o', 'w', 7))
+  assert.equal(s.lab.temperature, 65)
+  assert.equal(s.lastResult.heat, 45)
+  assert.equal(s.lastResult.followUps.length, 1)
+  assert.deepEqual(s.lastResult.followUps[0].products, ['CaCl2', 'NH3', 'H2O'])
+  assert.ok(s.lastResult.newDiscoveries.includes('CaCl2'))
+})
+
+test('endotermna reakcija ohladi laboratorij', () => {
+  const { reducer } = labSetup()
+  const s = reducer(withCanvas([['b', 'Ba(OH)2'], ['n', 'NH4Cl']]), bond('b', 'n'))
+  assert.equal(s.lab.temperature, -5)
+  assert.equal(s.lastResult.heat, -25)
+})
+
+test('odstranitev elementa počisti čakajoči par; ponovni poskus ne podvoji para', () => {
+  const { reducer } = labSetup()
+  let s = reducer(withCanvas([['a', 'H2'], ['b', 'Cl2']]), bond('a', 'b'))
+  s = reducer(s, bond('b', 'a'))
+  assert.equal(s.pending.length, 1)
+  s = reducer(s, { type: ActionTypes.REMOVE_FROM_CANVAS, id: 'a' })
+  assert.deepEqual(s.pending, [])
+})
+
+test('reagente s police je mogoče odkleniti, neznanih ID-jev pa ne', () => {
+  const { reducer, state } = labSetup()
+  assert.ok(reducer(state, { type: ActionTypes.UNLOCK_ATOM, symbol: 'C2H5OH' }).inventory.includes('C2H5OH'))
+  assert.equal(reducer(state, { type: ActionTypes.UNLOCK_ATOM, symbol: 'H2O' }), state)
 })

@@ -7,5 +7,8 @@
   { "symbol": "Na", "name": "natrij", "group": "kovina", "unlocked": false, "unlockLevel": 3, "radius": 186, "ionRadius": 102 },
   { "symbol": "Mg", "name": "magnezij", "group": "kovina", "unlocked": false, "unlockLevel": 3, "radius": 160, "ionRadius": 72 },
   { "symbol": "Ca", "name": "kalcij", "group": "kovina", "unlocked": false, "unlockLevel": 3, "radius": 197, "ionRadius": 100 },
-  { "symbol": "S", "name": "žveplo", "group": "nekovina", "unlocked": false, "unlockLevel": 4, "radius": 105 }
+  { "symbol": "S", "name": "žveplo", "group": "nekovina", "unlocked": false, "unlockLevel": 4, "radius": 105 },
+  { "symbol": "F", "name": "fluor", "group": "halogen", "unlocked": false, "unlockLevel": 4, "radius": 57, "ionRadius": 133 },
+  { "symbol": "K", "name": "kalij", "group": "kovina", "unlocked": false, "unlockLevel": 4, "radius": 227, "ionRadius": 138 },
+  { "symbol": "Fe", "name": "železo", "group": "kovina", "unlocked": false, "unlockLevel": 4, "radius": 126, "ionRadius": 78 }
 ]

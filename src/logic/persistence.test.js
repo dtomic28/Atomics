@@ -108,3 +108,21 @@ test('clearState izbriše shranjeno stanje', () => {
 test('serialize ne shrani lastResult', () => {
   assert.equal(JSON.parse(serialize(played)).lastResult, undefined)
 })
+
+test('laboratorij in čakajoči pari se shranijo; stari zapisi brez njih dobijo privzete vrednosti', () => {
+  const deps = { initialState: { ...initialState, lab: { temperature: 20, light: false }, pending: [] }, exists: () => true, isFragment: () => false }
+  const state = {
+    ...deps.initialState,
+    canvas: [{ id: 'a', substanceId: 'H2', x: 1, y: 2 }, { id: 'b', substanceId: 'Cl2', x: 3, y: 4 }],
+    lab: { temperature: 140, light: true },
+    pending: [{ sourceId: 'a', targetId: 'b' }, { sourceId: 'a', targetId: 'gone' }],
+  }
+  const restored = deserialize(serialize(state), deps)
+  assert.deepEqual(restored.lab, { temperature: 140, light: true })
+  assert.deepEqual(restored.pending, [{ sourceId: 'a', targetId: 'b' }])
+
+  const old = JSON.stringify({ version: 1, canvas: [], inventory: [], discoveries: [], allUnlocked: false })
+  const fromOld = deserialize(old, deps)
+  assert.deepEqual(fromOld.lab, { temperature: 20, light: false })
+  assert.deepEqual(fromOld.pending, [])
+})

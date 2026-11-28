@@ -11,7 +11,12 @@ import JournalButton from '../components/JournalButton.jsx'
 import Journal from '../components/Journal.jsx'
 import ProgressBar from '../components/ProgressBar.jsx'
 import Sandbox, { SANDBOX_ID } from '../components/Sandbox.jsx'
+import LabControls from '../components/LabControls.jsx'
+import LabMenu from '../components/LabMenu.jsx'
+import LabResultInfobox from '../components/LabResultInfobox.jsx'
+import Shelf from '../components/Shelf.jsx'
 import { useGame } from '../context/useGame.js'
+import { useLearning } from '../context/LearningProvider.jsx'
 import { dropPosition } from '../logic/dropPosition.js'
 import { getProgress } from '../logic/progress.js'
 import { STAGES } from '../data/stages.js'
@@ -57,7 +62,31 @@ function SandboxPage() {
         setUnlockAll,
         unlockAtom,
         reset,
+        lab,
+        pending,
+        setTemperature,
+        setLight,
+        labMechanics,
+        reagents,
+        isCatalyst,
+        progress,
     } = useGame()
+    const { mode } = useLearning()
+
+    // Free mode = everything unlocked (replaces the former visible "unlock all" debug toggle);
+    // challenge mode keeps the stage progression of the original game.
+    useEffect(() => {
+        setUnlockAll(mode === 'free')
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [mode])
+
+    // The reagent shelf opens once all 19 primary-school substances are found.
+    const shelfOpen = progress.discovered >= progress.total
+    useEffect(() => {
+        if (!shelfOpen) return
+        for (const reagent of reagents) unlockAtom(reagent.id)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [shelfOpen])
 
     // Odklepanje atomov po stopnjah: iz odkritij izračunamo trenutno stopnjo in odklenemo atome
     // vseh stopenj do vključno te. Deluje tudi ob zagonu (npr. po osvežitvi iz shranjenih odkritij).
@@ -77,9 +106,11 @@ function SandboxPage() {
     const featured = discovery && getFeatured(discovery.id)
     const liftedId = featured ? lastResult.createdIds[0] : null
 
-    // REJECTION INFOBOX
+    // REJECTION INFOBOX (no recipe) and LAB INFOBOX (conditions not met / reaction started by the lab)
     const rejectedReactants =
         lastResult?.type === 'no-recipe' ? lastResult.reactants.map(getSubstance) : null
+    const labResult =
+        lastResult?.type === 'conditions-unmet' || lastResult?.type === 'lab-reaction' ? lastResult : null
 
     const [dragged, setDragged] = useState(null)
     const [lastBond, setLastBond] = useState(null)
@@ -100,7 +131,7 @@ function SandboxPage() {
     // Prilagajanje stanja med izrisom (ne v efektu)
     if (lastResult !== seenResult) {
         setSeenResult(lastResult)
-        if (lastResult?.type === 'discovery') {
+        if (lastResult?.type === 'discovery' || lastResult?.type === 'lab-reaction') {
             const fresh = (lastResult.newDiscoveries ?? []).filter((id) => !isFragment(id))
             if (fresh.length > 0) {
                 setHasUnseenDiscovery(true)
@@ -134,8 +165,17 @@ function SandboxPage() {
         lastBond && lastResult?.sourceId === lastBond.sourceId && lastResult.targetId === lastBond.targetId
             ? lastResult
             : null
-    const rejection = outcome?.type === 'no-recipe' ? lastBond : null
-    const fusion = outcome && outcome.type !== 'no-recipe' ? describeFusion(lastBond, outcome, canvas) : null
+    const rejection = outcome?.type === 'no-recipe' || outcome?.type === 'conditions-unmet' ? lastBond : null
+    const fusion =
+        outcome && (outcome.type === 'discovery' || outcome.type === 'known') ? describeFusion(lastBond, outcome, canvas) : null
+    const waitingIds = new Set(pending.flatMap((p) => [p.sourceId, p.targetId]))
+    // Last heat effect / follow-up, shown in the lab island so known reactions also give feedback.
+    const lastEvent =
+        lastResult && (lastResult.heat || lastResult.followUps?.length)
+            ? { heat: lastResult.heat ?? 0, followUps: lastResult.followUps?.length ?? 0 }
+            : null
+    const visibleReagents = allUnlocked ? reagents : reagents.filter((r) => inventory.includes(r.id))
+    const discoveredOnShelf = discoveredSubstances.filter((s) => !s.reagent && inventory.includes(s.id))
 
     const handleDragStart = ({ active }) => {
         const { substanceId, canvasId } = active.data.current
@@ -181,16 +221,31 @@ function SandboxPage() {
                         rejection={rejection}
                         fusion={fusion}
                         liftedId={liftedId}
+                        waitingIds={waitingIds}
                         onBond={handleBond}
                         onRejectEnd={() => setLastBond(null)}
                     />
 
                     {/* Floating islands nad platnom */}
-                    <AtomBar
-                        inventory={inventory}
-                        allUnlocked={allUnlocked}
-                        onToggleUnlockAll={setUnlockAll}
+                    <AtomBar inventory={inventory} allUnlocked={allUnlocked} />
+                    <div className="lab-column">
+                    <LabMenu onHelp={() => window.dispatchEvent(new Event('atomics:tutorial'))} />
+                    <LabControls
+                        lab={lab}
+                        mechanics={labMechanics}
+                        pendingCount={pending.length}
+                        lastEvent={lastEvent}
+                        onTemperature={setTemperature}
+                        onLight={setLight}
+                        getSubstance={getSubstance}
                     />
+                    <Shelf
+                        reagents={visibleReagents}
+                        discovered={discoveredOnShelf}
+                        isCatalyst={isCatalyst}
+                        locked={!allUnlocked && visibleReagents.length === 0}
+                    />
+                    </div>
                     <TrashButton isDragging={dragged !== null} />
                     <ProgressBar />
                     <JournalButton
@@ -223,6 +278,15 @@ function SandboxPage() {
                 <Infobox
                     substance={discovery}
                     variant="discovery"
+                    result={lastResult}
+                    onClose={dismissResult}
+                />
+            )}
+
+            {labResult && (
+                <LabResultInfobox
+                    result={labResult}
+                    reactants={labResult.reactants?.map(getSubstance)}
                     onClose={dismissResult}
                 />
             )}
