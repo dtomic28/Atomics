@@ -1,0 +1,143 @@
+.mol {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mol__bond {
+  stroke: var(--bond);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* Polar bonds get a colour gradient cue when partial charges are shown. */
+.mol__bond--polar {
+  stroke: #7a4fd0;
+}
+
+.mol__symbol {
+  /* Black letters as in textbooks: element colours on white fail contrast for H (#8fa3b8). */
+  fill: var(--color-text);
+  font-size: 20px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 5px;
+}
+
+.mol__charge {
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--color-text);
+  text-anchor: middle;
+}
+
+.mol__partial {
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.mol__partial--plus {
+  fill: #1d4fbf;
+}
+
+.mol__partial--minus {
+  fill: #c0392b;
+}
+
+.mol__pair--lone circle {
+  fill: #c0392b;
+}
+
+.mol__pair--bonding circle {
+  fill: var(--color-text);
+}
+
+.mol__unpaired {
+  fill: #d97706 !important;
+}
+
+.mol__halo {
+  fill: #fff3c4;
+  stroke: #e0b400;
+  stroke-width: 2;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.legend__dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+/* --- ShapeView --- */
+.shape {
+  margin: 0;
+  text-align: center;
+}
+
+.shape svg {
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.shape figcaption {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.shape__bond {
+  stroke: var(--bond);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.shape__bond--back {
+  stroke-dasharray: 5 5;
+  stroke-width: 3;
+}
+
+.shape__centre,
+.shape__ligand {
+  stroke: var(--color-border);
+  stroke-width: 1.5;
+}
+
+.shape__label {
+  fill: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.shape__lone ellipse {
+  fill: rgb(192 57 43 / 0.16);
+  stroke: rgb(192 57 43 / 0.6);
+  stroke-width: 1.2;
+}
+
+.shape__dot {
+  fill: #c0392b;
+}
+
+.formula-view__text {
+  font-size: 1.6rem;
+  margin: 6px 0;
+}
