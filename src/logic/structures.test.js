@@ -13,8 +13,19 @@ const MIN_GAP = 1
 const countSymbols = (symbols) =>
   symbols.reduce((counts, symbol) => ({ ...counts, [symbol]: (counts[symbol] ?? 0) + 1 }), {})
 
-// "Ca(OH)₂" → { Ca: 1, O: 2, H: 2 }
+// "Ca(OH)₂" → { Ca: 1, O: 2, H: 2 }; solutions are written as ions: "Mg²⁺(aq) + 2 Cl⁻(aq)".
 function parseFormula(formula) {
+  const terms = formula.split(' + ')
+  if (terms.length > 1) {
+    const total = {}
+    for (const term of terms) {
+      const [, coefficient = '1', rest] = /^(\d+)?\s*(.*)$/.exec(term)
+      for (const [symbol, n] of Object.entries(parseFormula(rest))) {
+        total[symbol] = (total[symbol] ?? 0) + n * Number(coefficient)
+      }
+    }
+    return total
+  }
   const ascii = formula
     .replace(/[₀-₉]/g, (digit) => digit.charCodeAt(0) - 0x2080)
     .replace(/\(([^)]+)\)(\d+)/g, (_, group, count) => group.repeat(Number(count)))
@@ -54,14 +65,16 @@ for (const [id, { atoms, bonds }] of Object.entries(structures)) {
 }
 
 // Substances containing elements that are not sandbox atoms (Ba, V) are drawn as a labelled circle.
-const drawable = (substance) => Object.keys(parseFormula(substance.formula)).every((symbol) => atomTypes.has(symbol))
+// The universal indicator is a mixture of dyes, drawn as a labelled circle.
+const drawable = (substance) =>
+  substance.kind !== 'indicator' && Object.keys(parseFormula(substance.formula)).every((symbol) => atomTypes.has(symbol))
 
 test('vsaka snov in vmesni delec iz atomov igre ima zgradbo', () => {
   const missing = molecules.substances.filter(drawable).map((s) => s.id).filter((id) => !structures[id])
   assert.deepEqual(missing, [])
   assert.deepEqual(
     molecules.substances.filter((s) => !drawable(s)).map((s) => s.id),
-    ['V2O5', 'Ba(OH)2', 'BaCl2'],
+    ['V2O5', 'Ba(OH)2', 'BaCl2', 'indikator'],
   )
 })
 

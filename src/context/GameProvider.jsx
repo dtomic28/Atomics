@@ -13,6 +13,7 @@ import {
   TOTAL_SUBSTANCES,
 } from '../logic/gameData.js'
 import { clearState, loadState, saveState } from '../logic/persistence.js'
+import { approximatePH } from '../chem/indicator.ts'
 import { placeProducts } from '../logic/placeProducts.js'
 import { moleculeExtent } from '../logic/structures.js'
 import { GameContext } from './GameContext.js'
@@ -25,6 +26,8 @@ const gameReducer = createGameReducer({
   unlockable: reagents.map((r) => r.id),
   isFragment,
   isCatalyst,
+  isIndicator: (id) => getSubstance(id)?.kind === 'indicator',
+  pHOf: (id) => approximatePH(id, getSubstance(id)?.acidBase),
   explainRejection,
   maxTemperature: labMechanics.temperatureRange[1],
   placeProducts: (params) => placeProducts({ ...params, extentOf: moleculeExtent }),

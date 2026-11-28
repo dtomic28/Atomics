@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { prettyFormula } from '../chem/formula.ts'
 import { displayBalanced } from '../chem/balance.ts'
 import { heatLabel } from '../chem/conditions.ts'
+import { INDICATOR_SCALE, readIndicator } from '../chem/indicator.ts'
 import { describeRejection } from '../logic/describeSubstance.js'
 import './Infobox.css'
 
@@ -49,8 +50,47 @@ export function LabNotes({ result }) {
  * on the canvas and reacts on its own as soon as the conditions are right.
  * 'lab-reaction': a change of conditions started a waiting reaction.
  */
+function IndicatorResult({ result, tested }) {
+  if (result.pH === null || result.pH === undefined) {
+    return <p className="infobox-reject-text">Te snovi z indikatorjem ne moremo preskusiti (ni raztopina v vodi ali je sama indikator).</p>
+  }
+  const reading = readIndicator(result.pH)
+  return (
+    <>
+      <p className="infobox-reject-title infobox-lab-title">
+        {tested?.name ?? result.tested}: indikator se obarva {reading.colourName}
+      </p>
+      <div className="indicator-scale" aria-hidden="true">
+        {INDICATOR_SCALE.map((step) => (
+          <span key={step.max} style={{ background: step.colour }} className={step.colour === reading.colour ? 'indicator-scale__on' : ''} />
+        ))}
+      </div>
+      <p className="infobox-lab-line">
+        pH ≈ {result.pH} – raztopina je <strong>{reading.kind}</strong>.
+        {reading.kind !== 'nevtralna' && ' Z nevtralizacijo (kislina + baza → sol + voda) dosežeš pH 7.'}
+      </p>
+    </>
+  )
+}
+
 function LabResultInfobox({ result, reactants, onClose }) {
   useEscape(onClose)
+  if (result.type === 'indicator') {
+    const tested = reactants?.find((r) => r?.kind !== 'indicator')
+    return (
+      <div className="infobox-anchor">
+        <section className="infobox infobox--discovery" role="status" aria-live="polite" aria-label="Preskus z indikatorjem">
+          <header className="infobox-head">
+            <span className="infobox-eyebrow">🧪 Indikator</span>
+            <button type="button" className="infobox-close" onClick={onClose} aria-label="Zapri">
+              ×
+            </button>
+          </header>
+          <IndicatorResult result={result} tested={tested} />
+        </section>
+      </div>
+    )
+  }
   const unmet = result.type === 'conditions-unmet'
   const attempt = unmet ? describeRejection(reactants) : null
 

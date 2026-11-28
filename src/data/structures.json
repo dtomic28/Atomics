@@ -356,5 +356,45 @@
       { "from": 0, "to": 3, "order": 1 },
       { "from": 0, "to": 4, "order": 1 }
     ]
+  },
+  "NaCl(aq)": {
+    "atoms": [{ "symbol": "Na", "charge": "+", "x": -70, "y": 0 }, { "symbol": "Cl", "charge": "-", "x": 70, "y": 0 }],
+    "bonds": []
+  },
+  "KCl(aq)": {
+    "atoms": [{ "symbol": "K", "charge": "+", "x": -70, "y": 0 }, { "symbol": "Cl", "charge": "-", "x": 70, "y": 0 }],
+    "bonds": []
+  },
+  "MgCl2(aq)": {
+    "atoms": [
+      { "symbol": "Mg", "charge": "2+", "x": 0, "y": 0 },
+      { "symbol": "Cl", "charge": "-", "x": -100, "y": 0 },
+      { "symbol": "Cl", "charge": "-", "x": 100, "y": 0 }
+    ],
+    "bonds": []
+  },
+  "NaOH(aq)": {
+    "atoms": [
+      { "symbol": "Na", "charge": "+", "x": -80, "y": 0 },
+      { "symbol": "O", "charge": "-", "x": 50, "y": 0 },
+      { "symbol": "H", "x": 110, "y": 0 }
+    ],
+    "bonds": [{ "from": 1, "to": 2, "order": 1 }]
+  },
+  "NH4Cl(aq)": {
+    "atoms": [
+      { "symbol": "N", "charge": "+", "x": -60, "y": 0 },
+      { "symbol": "H", "x": -60, "y": -72 },
+      { "symbol": "H", "x": -60, "y": 72 },
+      { "symbol": "H", "x": -132, "y": 0 },
+      { "symbol": "H", "x": 12, "y": 0 },
+      { "symbol": "Cl", "charge": "-", "x": 120, "y": 0 }
+    ],
+    "bonds": [
+      { "from": 0, "to": 1, "order": 1 },
+      { "from": 0, "to": 2, "order": 1 },
+      { "from": 0, "to": 3, "order": 1 },
+      { "from": 0, "to": 4, "order": 1 }
+    ]
   }
 }

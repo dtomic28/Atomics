@@ -87,14 +87,17 @@ test('recepti z urejeno enačbo (balanced) se dajo urediti in se ujemajo z reakt
     const result = balance(recipe.balanced)
     assert.ok(result.ok, recipe.balanced)
     const species = new Set([...result.equation.reactants, ...result.equation.products].map((s) => s.formula))
-    const onCanvas = new Set([...recipe.reactants, ...recipe.products].map(ascii))
+    // Dissolution equations list the hydrated ions of the solution product (NaCl → Na+ + Cl-).
+    const ions = recipe.products.flatMap((id) => molecules.substances.find((s) => s.id === id)?.ions ?? [])
+    const onCanvas = new Set([...recipe.reactants, ...recipe.products, ...ions].map(ascii))
     for (const formula of species) assert.ok(onCanvas.has(formula), `${recipe.balanced}: ${formula}`)
   }
 })
 
-test('v igri je 59 receptov z veljavnim tipom', () => {
-  // 46 original recipes + 13 for gimnazija (new atoms F, K, Fe and laboratory reactions with conditions).
-  assert.equal(molecules.recipes.length, 59)
+test('v igri je 65 receptov z veljavnim tipom', () => {
+  // 46 original recipes + 13 for gimnazija (new atoms F, K, Fe and laboratory reactions with
+  // conditions) + 5 dissolutions of ionic compounds in water + neutralisation of the NaOH solution.
+  assert.equal(molecules.recipes.length, 65)
   for (const r of molecules.recipes) assert.ok(['elementary', 'net', 'lab'].includes(r.type), r.reactants.join('+'))
 })
 
@@ -283,4 +286,16 @@ test('dvoumni recepti brez pogojev vržejo napako', () => {
   assert.throws(() => createCombiner({ ...data, recipes: [...molecules.recipes, twice] }), /Podvojen recept/)
   const sameConditions = { ...twice, reactants: ['C2H5OH', 'H2SO4'], products: ['C2H4', 'H2O', 'H2SO4'], conditions: { minTemp: 165 } }
   assert.throws(() => createCombiner({ ...data, recipes: [...molecules.recipes, sameConditions] }), /Podvojen recept/)
+})
+
+test('raztapljanje ionskih spojin: ioni se hidratirajo, NaOH segreje, NH4Cl ohladi', () => {
+  const salt = combine('NaCl', 'H2O')
+  assert.deepEqual(ids(salt), ['NaCl(aq)'])
+  assert.deepEqual(salt.product.ions, ['Na+', 'Cl-'])
+  assert.equal(combine('NaOH', 'H2O').conditions.deltaT, 15)
+  assert.equal(combine('NH4Cl', 'H2O').conditions.deltaT, -8)
+  // The dissociation equation balances including charge: MgCl2 → Mg²⁺ + 2 Cl⁻.
+  const mg = balance(molecules.recipes.find((r) => r.reactants[0] === 'MgCl2' && r.reactants[1] === 'H2O').balanced)
+  assert.ok(mg.ok)
+  assert.deepEqual(mg.coefficients, [1, 1, 2])
 })

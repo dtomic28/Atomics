@@ -601,6 +601,123 @@
       "uses": "Posipanje cest, sušilo za pline, v živilstvu.",
       "hint": "Segrej gašeno apno z amonijevim kloridom.",
       "countsInProgress": false
+    },
+    {
+      "id": "NaCl(aq)",
+      "formula": "Na⁺(aq) + Cl⁻(aq)",
+      "name": "raztopina natrijevega klorida",
+      "level": 4,
+      "kind": "solution",
+      "bond": "ionic",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": null,
+      "description": "Pri raztapljanju se ionska vez prekine: molekule vode obdajo ione Na⁺ in Cl⁻ (hidratacija), ki se prosto gibljejo, zato raztopina prevaja električni tok.",
+      "foundIn": "Nastane, ko ionsko spojino raztopimo v vodi.",
+      "uses": "Fiziološka raztopina (0,9 %), morska voda, slanica za konzerviranje.",
+      "hint": "Natrijev klorid raztopi v vodi.",
+      "countsInProgress": false,
+      "ions": [
+        "Na+",
+        "Cl-"
+      ]
+    },
+    {
+      "id": "KCl(aq)",
+      "formula": "K⁺(aq) + Cl⁻(aq)",
+      "name": "raztopina kalijevega klorida",
+      "level": 4,
+      "kind": "solution",
+      "bond": "ionic",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": null,
+      "description": "Kalijevi in kloridni ioni so v raztopini ločeni in obdani z molekulami vode.",
+      "foundIn": "Nastane, ko ionsko spojino raztopimo v vodi.",
+      "uses": "Infuzijske raztopine, gnojila.",
+      "hint": "Kalijev klorid raztopi v vodi.",
+      "countsInProgress": false,
+      "ions": [
+        "K+",
+        "Cl-"
+      ]
+    },
+    {
+      "id": "MgCl2(aq)",
+      "formula": "Mg²⁺(aq) + 2 Cl⁻(aq)",
+      "name": "raztopina magnezijevega klorida",
+      "level": 4,
+      "kind": "solution",
+      "bond": "ionic",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": null,
+      "description": "Ena formulska enota MgCl₂ da v raztopini tri ione: en Mg²⁺ in dva Cl⁻.",
+      "foundIn": "Nastane, ko ionsko spojino raztopimo v vodi.",
+      "uses": "Posipanje cest, prehranska dopolnila z magnezijem.",
+      "hint": "Magnezijev klorid raztopi v vodi.",
+      "countsInProgress": false,
+      "ions": [
+        "Mg^2+",
+        "Cl-"
+      ]
+    },
+    {
+      "id": "NaOH(aq)",
+      "formula": "Na⁺(aq) + OH⁻(aq)",
+      "name": "natrijev lug",
+      "level": 4,
+      "kind": "solution",
+      "bond": "ionic",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": null,
+      "description": "Raztapljanje natrijevega hidroksida je močno eksotermno. Hidroksidni ioni OH⁻ naredijo raztopino bazično.",
+      "foundIn": "Nastane, ko ionsko spojino raztopimo v vodi.",
+      "uses": "Čistila za odtoke, izdelava mila.",
+      "hint": "Natrijev hidroksid raztopi v vodi.",
+      "countsInProgress": false,
+      "ions": [
+        "Na+",
+        "OH-"
+      ]
+    },
+    {
+      "id": "NH4Cl(aq)",
+      "formula": "NH₄⁺(aq) + Cl⁻(aq)",
+      "name": "raztopina amonijevega klorida",
+      "level": 4,
+      "kind": "solution",
+      "bond": "ionic",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": null,
+      "description": "Raztapljanje amonijevega klorida je endotermno: raztopina se ohladi (hladilni obkladki).",
+      "foundIn": "Nastane, ko ionsko spojino raztopimo v vodi.",
+      "uses": "Hladilni obkladki za prvo pomoč, gnojila.",
+      "hint": "Amonijev klorid raztopi v vodi.",
+      "countsInProgress": false,
+      "ions": [
+        "NH4+",
+        "Cl-"
+      ]
+    },
+    {
+      "id": "indikator",
+      "formula": "UI",
+      "name": "univerzalni indikator",
+      "level": 4,
+      "kind": "indicator",
+      "bond": "covalent",
+      "bondOrder": null,
+      "polarity": null,
+      "acidBase": null,
+      "description": "Zmes barvil, ki v raztopinah z različnim pH pokaže različno barvo: od rdeče (kislo) prek zelene (nevtralno) do vijolične (bazično). Pri preskusu se ne porabi.",
+      "foundIn": "Indikatorski lističi in raztopina v šolskem laboratoriju.",
+      "uses": "Ugotavljanje, ali je raztopina kisla, nevtralna ali bazična, in spremljanje nevtralizacije.",
+      "hint": "Indikator vzemi s police in ga združi s snovjo, ki jo želiš preskusiti.",
+      "countsInProgress": false,
+      "reagent": true
     }
   ],
   "recipes": [
@@ -662,7 +779,13 @@
     {"reactants": ["C2H5OSO3H", "C2H5OH"], "products": ["C2H5OC2H5", "H2SO4"], "type": "lab", "note": "Nastal je dietil eter, žveplova kislina se je obnovila. Skupaj: 2 C₂H₅OH → C₂H₅OC₂H₅ + H₂O (H₂SO₄, 140 °C).", "conditions": {"minTemp": 130, "maxTemp": 155}},
     {"reactants": ["C2H5OH", "H2SO4"], "products": ["C2H4", "H2O", "H2SO4"], "type": "lab", "note": "Nad 165 °C žveplova kislina etanolu odvzame vodo (eliminacija): nastane eten, alken z dvojno vezjo. Kislina se ne porabi.", "balanced": "C2H5OH -> C2H4 + H2O", "conditions": {"minTemp": 165}},
     {"reactants": ["Ba(OH)2", "NH4Cl"], "products": ["BaCl2", "NH3", "H2O"], "type": "lab", "note": "Endotermna reakcija: zmes toploto veže iz okolice in se močno ohladi.", "balanced": "Ba(OH)2 + NH4Cl -> BaCl2 + NH3 + H2O", "conditions": {"deltaT": -25}},
-    {"reactants": ["Ca(OH)2", "NH4Cl"], "products": ["CaCl2", "NH3", "H2O"], "type": "lab", "note": "Pri segrevanju amonijeve soli z gašenim apnom se sprošča amoniak (laboratorijska priprava NH₃).", "balanced": "Ca(OH)2 + NH4Cl -> CaCl2 + NH3 + H2O", "conditions": {"minTemp": 60}}
+    {"reactants": ["Ca(OH)2", "NH4Cl"], "products": ["CaCl2", "NH3", "H2O"], "type": "lab", "note": "Pri segrevanju amonijeve soli z gašenim apnom se sprošča amoniak (laboratorijska priprava NH₃).", "balanced": "Ca(OH)2 + NH4Cl -> CaCl2 + NH3 + H2O", "conditions": {"minTemp": 60}},
+    {"reactants": ["NaCl", "H2O"], "products": ["NaCl(aq)"], "type": "lab", "note": "Raztapljanje: ionska vez se prekine, ioni se hidratirajo (to je fizikalna sprememba, ne kemijska reakcija).", "balanced": "NaCl -> Na+ + Cl-"},
+    {"reactants": ["KCl", "H2O"], "products": ["KCl(aq)"], "type": "lab", "note": "Raztapljanje ionske spojine v vodi (hidratacija ionov).", "balanced": "KCl -> K+ + Cl-"},
+    {"reactants": ["MgCl2", "H2O"], "products": ["MgCl2(aq)"], "type": "lab", "note": "Iz ene formulske enote nastanejo trije ioni.", "balanced": "MgCl2 -> Mg^2+ + Cl-"},
+    {"reactants": ["NaOH", "H2O"], "products": ["NaOH(aq)"], "type": "lab", "note": "Raztapljanje NaOH je eksotermno – raztopina se segreje.", "balanced": "NaOH -> Na+ + OH-", "conditions": {"deltaT": 15}},
+    {"reactants": ["NH4Cl", "H2O"], "products": ["NH4Cl(aq)"], "type": "lab", "note": "Raztapljanje NH₄Cl je endotermno – raztopina se ohladi.", "balanced": "NH4Cl -> NH4+ + Cl-", "conditions": {"deltaT": -8}},
+    {"reactants": ["NaOH(aq)", "HCl"], "products": ["NaCl(aq)", "H2O"], "type": "net", "note": "Nevtralizacija: H⁺ + OH⁻ → H₂O. Nastane nevtralna raztopina soli (pH 7).", "conditions": {"deltaT": 6}}
   ],
   "rejections": [
     {"reactants": ["C", "H2"], "reason": "Ogljik potrebuje 4 vodike. Gradi postopoma: najprej C + H."},

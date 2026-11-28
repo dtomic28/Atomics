@@ -113,7 +113,9 @@ function SandboxPage() {
     const rejectedReactants =
         lastResult?.type === 'no-recipe' ? lastResult.reactants.map(getSubstance) : null
     const labResult =
-        lastResult?.type === 'conditions-unmet' || lastResult?.type === 'lab-reaction' ? lastResult : null
+        lastResult?.type === 'conditions-unmet' || lastResult?.type === 'lab-reaction' || lastResult?.type === 'indicator'
+            ? lastResult
+            : null
 
     const [dragged, setDragged] = useState(null)
     const [lastBond, setLastBond] = useState(null)

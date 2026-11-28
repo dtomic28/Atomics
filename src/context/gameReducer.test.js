@@ -37,6 +37,8 @@ function labSetup() {
     unlockable: molecules.substances.filter((s) => s.reagent).map((s) => s.id),
     isFragment,
     isCatalyst,
+    isIndicator: (id) => id === 'indikator',
+    pHOf: (id) => ({ HCl: 1, 'NaOH(aq)': 13 })[id] ?? null,
     explainRejection,
     maxTemperature: 450,
     createId: () => `id${++n}`,
@@ -296,4 +298,14 @@ test('reagente s police je mogoče odkleniti, neznanih ID-jev pa ne', () => {
   const { reducer, state } = labSetup()
   assert.ok(reducer(state, { type: ActionTypes.UNLOCK_ATOM, symbol: 'C2H5OH' }).inventory.includes('C2H5OH'))
   assert.equal(reducer(state, { type: ActionTypes.UNLOCK_ATOM, symbol: 'H2O' }), state)
+})
+
+test('indikator: preskus pokaže pH, nič se ne porabi; nevtralizacija raztopin', () => {
+  const { reducer } = labSetup()
+  let s = reducer(withCanvas([['i', 'indikator'], ['k', 'HCl'], ['b', 'NaOH(aq)', 200, 0]]), bond('i', 'k'))
+  assert.equal(s.lastResult.type, 'indicator')
+  assert.equal(s.lastResult.pH, 1)
+  assert.equal(s.canvas.length, 3)
+  s = reducer(s, bond('b', 'k', 4))
+  assert.deepEqual(ids(s).sort(), ['H2O', 'NaCl(aq)', 'indikator'])
 })

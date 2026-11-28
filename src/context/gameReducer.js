@@ -15,6 +15,7 @@
 //                  neuspeh: { type: 'no-recipe', sourceId, targetId, reactants, reason }
 //                  pogoji:  { type: 'conditions-unmet', sourceId, targetId, reactants, reason, unmet }
 //                  sprememba pogojev sproži čakajočo reakcijo: { type: 'lab-reaction', followUps, ... }
+//                  preskus z indikatorjem: { type: 'indicator', sourceId, targetId, tested, pH }
 //                  createdIds so ID-ji novih elementov na platnu; prvi je glavni produkt.
 import { applyHeat, ROOM_TEMPERATURE } from '../chem/conditions.ts'
 
@@ -69,6 +70,8 @@ export function progressOf(discoveries, countsInProgress) {
  *   unlockable?: string[],
  *   isFragment?: (id: string) => boolean,
  *   isCatalyst?: (id: string) => boolean,
+ *   isIndicator?: (id: string) => boolean,
+ *   pHOf?: (id: string) => number | null,
  *   explainRejection?: (a: string, b: string, lab?: object) => string | null,
  *   placeProducts?: (params: object) => { x: number, y: number }[],
  *   maxTemperature?: number,
@@ -82,6 +85,8 @@ export function createGameReducer({
   unlockable = [],
   isFragment = () => false,
   isCatalyst = () => false,
+  isIndicator = () => false,
+  pHOf = () => null,
   explainRejection = () => null,
   placeProducts = placeSideBySide,
   maxTemperature = 500,
@@ -233,6 +238,24 @@ export function createGameReducer({
         if (!source || !target || source.id === target.id) return state
 
         const reactants = [source.substanceId, target.substanceId]
+
+        // Indicator test: nothing reacts or is consumed, the learner reads the colour (pH).
+        const indicator = [source, target].find((item) => isIndicator(item.substanceId))
+        if (indicator) {
+          const tested = indicator === source ? target : source
+          return {
+            ...state,
+            lastResult: {
+              type: 'indicator',
+              sourceId: source.id,
+              targetId: target.id,
+              reactants,
+              tested: tested.substanceId,
+              pH: isIndicator(tested.substanceId) ? null : pHOf(tested.substanceId),
+            },
+          }
+        }
+
         const lab = environmentOf(state)
         const outcome = outcomeOf(...reactants, lab)
 
