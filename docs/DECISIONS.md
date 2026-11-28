@@ -123,3 +123,61 @@ okrnjeni, a delujoči obliki.
     prvotne igre. Polica z reagenti se v načinu izzivov odpre, ko so odkrite vse snovi osnovne šole.
 26. **Shranjevanje.** Laboratorij in čakajoči pari se shranjujejo v isti zapis (`atomics:game`,
     različica 1); starejši zapisi brez teh polj dobijo privzete vrednosti, zato napredek ni izgubljen.
+
+## C – misije in organska kemija
+
+27. **Obseg izomerov.** Generator našteje strukturne izomere acikličnih alkanov (C1–C7 v vmesniku,
+    logika deluje tudi za več) ter alkenov in alkinov z **eno** večkratno vezjo (C2–C6). Cikloalkani
+    (tudi CₙH₂ₙ) in cis-trans izomeri niso vključeni (stereoizomerija; UN jo obravnava posebej).
+    Število izomerov je preverjeno s testi (alkani 1, 1, 1, 2, 3, 5, 9, 18; alkeni 1, 1, 3, 5, 13;
+    alkini 1, 1, 2, 3, 7).
+28. **Pravila imen.** Glavna veriga se izbira po šolskem pravilu (najdaljša veriga, *ki vsebuje
+    večkratno vez*; pravila IUPAC 1979/1993, ki jih uporabljajo slovenski učbeniki), ne po
+    priporočilih IUPAC 2013, kjer ima prednost najdaljša veriga. Lokante izpustimo tam, kjer jih
+    učbeniki izpuščajo (eten, propen, etanol, kloroetan); preverjevalnik sprejme tudi zapis z vsemi
+    lokanti, starejši zapis (2-buten, 2-propanol) in sistematična imena skupin (propan-2-il,
+    (1-metiletil)) ter prepozna trivialna imena.
+29. **Preverjevalnik imen.** Ime dijaka se razčleni nazaj v molekulo (podprte so skupine iz UN in
+    halogeni). Tako ločimo napačno molekulo od napačnega imena prave molekule in povemo, katero
+    pravilo je kršeno.
+30. **Reakcije.** Adicija (H₂, X₂, HX, H₂O; Markovnikovo pravilo), radikalska substitucija alkanov
+    (vsi monohalogenirani izomeri, brez napovedi deležev) in eliminacija iz halogenoalkanov in
+    alkoholov (Zajcevo pravilo). Adicija vode na alkine (keto-enolna tavtomerija) je izven obsega.
+31. **Prikaz.** Strukturna formula ogljikovodikov uporablja učbeniško mrežo (ravna glavna veriga,
+    veje navpično, vodiki na prostih straneh), skeletna formula cik-cak. Kot okoli ogljika uporablja
+    isti prikaz oblike (ShapeView) kot paket B.
+32. **Misije.** Opredeljene so kot čisti cilji nad posnetkom stanja (odkritja, števci, najdeni
+    izomeri). Točke se podelijo samo v načinu izzivov in samo enkrat; vaja šteje le, če je rešena
+    brez ogleda rešitve. Laboratorijske misije uporabljajo produkte, ki nastanejo samo po
+    gimnazijskih poteh (eten, eter, BaCl₂, CaCl₂), zato ni treba beležiti poti reakcij.
+
+## D – inventar, periodni sistem, vodič, IUPAC
+
+33. **Inventar.** Polica z reagenti in zavihek z vsemi odkritimi snovmi, ki jih lahko znova
+    povlečemo na platno; s tem je odpravljena regresija US7 iz `ARCHITECTURE.md` (odkritih snovi
+    ni bilo mogoče znova uporabiti).
+34. **Periodni sistem.** Narisanih je vseh 118 mest (simboli), podatki pa so samo za elemente, ki
+    jih zahteva UN; ostali so sivi. Lantanoidi in aktinoidi so v ločenih vrsticah (razporeditev RSC).
+    Elektronska konfiguracija se izračuna po Madelungovem pravilu z izjemami Cr, Cu, Ag, Pt, Au, U.
+35. **Pravila poimenovanja (prah.si).** Iz gradiva *Kemija* (L. Prah Sovinc, prah.si, str. 21–22)
+    so prevzete množilne predpone na obeh delih imena (dinatrijev oksid, magnezijev dibromid) in
+    izpuščanje »mono«. Primer N₃O₅ iz gradiva je napaka (spojina ne obstaja), zato vaje uporabljajo le
+    realne spojine s seznama. Kot glavno ime je pri kovinah prikazan Stockov sistem (železov(III)
+    oksid; kovine z enim oksidacijskim številom brez rimske številke), pri nekovinah množilne predpone;
+    preverjevalnik sprejme oba sistema (UN str. 48). Ewens–Bassettov sistem ni vključen (v UN
+    informativno).
+36. **Oksidacijska števila.** Pravila se uporabijo po vrsti (F, kovine s stalnim številom, H, O,
+    halogeni), zadnji neznani element pa se vedno izračuna iz vsote, zato so pravilni tudi peroksidi,
+    superoksidi, hidridi in OF₂. Povprečne vrednosti (Fe v Fe₃O₄: +8/3) so prikazane kot ulomek.
+37. **Vodič.** Sedem kratkih korakov ob prvem zagonu laboratorija (stanje v `atomics:gimnazija`),
+    ponovno dostopen z gumbom »?«; ne zaklepa igre in ga je mogoče preskočiti.
+
+## Dodatno (po prednostnem vrstnem redu)
+
+38. **Raztapljanje ionskih spojin (1).** NaCl, KCl, MgCl₂, NaOH in NH₄Cl z vodo dajo raztopino
+    (hidratirane ione, `kind: "solution"`, polje `ions`). Enačba disociacije je preverjena z
+    urejevalnikom (vključno z nabojem). Raztapljanje NaOH je eksotermno, NH₄Cl endotermno
+    (`deltaT`). Netopnih spojin v igri ni, zato zavrnitve za netopnost niso dodane.
+39. **Indikator in nevtralizacija (2).** Univerzalni indikator je reagent, ki se ne porabi. Preskus
+    pokaže barvo (rdeča … vijolična), približni pH (≈ 0,1 mol/L raztopine) in vrsto raztopine. Dodana
+    je nevtralizacija raztopine NaOH s HCl do nevtralne raztopine NaCl.

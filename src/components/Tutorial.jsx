@@ -49,7 +49,21 @@ function Tutorial() {
     return () => window.removeEventListener('atomics:tutorial', open)
   }, [])
 
-  if (tutorialDone && !reopened) return null
+  const visible = !tutorialDone || reopened
+  // Esc closes the guide like every other dialog of the app.
+  useEffect(() => {
+    if (!visible) return
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        setTutorialDone(true)
+        setReopened(false)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [visible, setTutorialDone])
+
+  if (!visible) return null
   const close = () => {
     setTutorialDone(true)
     setReopened(false)

@@ -100,3 +100,41 @@ Reducer (`gameReducer.js`) je čista funkcija brez Reacta, zato je testiran v `g
 ## Testi
 `npm test` (vgrajeni test runner Node.js, brez dodatnih paketov). Testi med drugim preverijo,
 da vsak recept ohranja atome in da je vsaka snov dosegljiva z atomi, odklenjenimi do njene stopnje.
+
+## Razširitve za gimnazijo
+
+### Nova polja snovi (`substances[]`)
+
+| polje | pomen |
+|---|---|
+| `reagent` | `true` za snovi na laboratorijski polici (etanol, H₂SO₄, HCl, V₂O₅, Ba(OH)₂, NH₄Cl, indikator) |
+| `catalyst` | `true` za katalizatorje (informativno; katalizatorje igra izpelje iz receptov) |
+| `organicClass` | `alkohol`, `alken` … (eten je `alken`, nikoli alkin) |
+| `ions` | pri raztopinah (`kind: "solution"`): ioni v raztopini, npr. `["Na+", "Cl-"]` |
+| `kind` | poleg `element`, `compound`, `fragment` še `solution` (raztopina) in `indicator` |
+
+### Nova polja receptov (`recipes[]`)
+
+```json
+{ "reactants": ["C2H5OH", "H2SO4"], "products": ["C2H4", "H2O", "H2SO4"], "type": "lab",
+  "note": "…", "balanced": "C2H5OH -> C2H4 + H2O", "conditions": { "minTemp": 165 } }
+```
+- `type: "lab"`: laboratorijska reakcija; če dveh predmetov na platnu ni mogoče zapisati z
+  ohranitvijo atomov, ima polje `balanced` (enačba, ki jo uredi urejevalnik).
+- `conditions` (neobvezno): `minTemp`, `maxTemp` (°C), `catalyst` (seznam ID-jev, vsaj eden mora biti
+  na platnu, ne porabi se), `light` (svetilka), `deltaT` (sprememba temperature laboratorija:
+  + eksotermna, − endotermna). Iz tega polja se izpeljejo gorilnik, ledena kopel, svetilka,
+  seznam katalizatorjev in toplotni učinki (`src/chem/conditions.ts`).
+- Isti par reaktantov ima lahko več receptov z različnimi pogoji (etanol + H₂SO₄ pri 140 °C ali nad
+  165 °C).
+
+### Stanje igre
+`lab` (`{ temperature, light }`) in `pending` (pari, ki čakajo na pogoje) sta shranjena v
+`atomics:game`. Napredek vaj, način igre, vrsta formule, vodič in misije so v ločenem zapisu
+`atomics:gimnazija` (`src/learning/learningState.ts`).
+
+### Domenska logika (`src/chem/`, TypeScript)
+`elements.ts` (skupni podatki o elementih), `formula.ts`, `balance.ts`, `stoichiometry.ts`,
+`reactions.ts`, `taskGenerator.ts`, `conditions.ts`, `electronConfig.ts`, `indicator.ts`,
+`structure/` (Lewis, VSEPR, polarnost, vrste formul), `organic/` (izomeri, IUPAC, reakcije),
+`inorganic/` (imena binarnih spojin, oksidacijska števila).
