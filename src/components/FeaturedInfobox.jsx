@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { describeBond, describeProperty } from '../logic/describeSubstance.js'
 import { previewScale } from '../logic/structures.js'
 import FeaturedContent from './FeaturedContent.jsx'
+import Quiz from './Quiz.jsx'
 import { SparkIcon } from './Infobox.jsx'
 import Molecule from './Molecule.jsx'
 import MoleculePreview from './MoleculePreview.jsx'
@@ -119,6 +120,7 @@ function FeaturedInfobox({ substance, featured, originId, onClose }) {
 
         <div className="featured__body">
           <FeaturedContent featured={featured} />
+          <Quiz key={substance.id} substance={substance} />
         </div>
 
         <footer className="featured__foot">

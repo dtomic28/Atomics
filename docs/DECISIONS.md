@@ -181,3 +181,14 @@ okrnjeni, a delujoči obliki.
 39. **Indikator in nevtralizacija (2).** Univerzalni indikator je reagent, ki se ne porabi. Preskus
     pokaže barvo (rdeča … vijolična), približni pH (≈ 0,1 mol/L raztopine) in vrsto raztopine. Dodana
     je nevtralizacija raztopine NaOH s HCl do nevtralne raztopine NaCl.
+40. **Agregatna stanja (3).** Snovi imajo tališče in vrelišče (°C pri 101,3 kPa, CRC). Na platnu je
+    ob vsaki snovi oznaka (s), (l), (g) ali (aq) za trenutno temperaturo laboratorija (led v
+    ledeni kopeli, para nad 100 °C). Enaki vrednosti pomenita sublimacijo ali razpad (CO₂, NH₄Cl);
+    brez vrelišča snov pred vrenjem razpade.
+41. **Kviz po odkritju (4).** Eno vprašanje v infoboksu odkritja (tudi v velikem). Vprašanja
+    nastanejo iz izračunane zgradbe (vrsta vezi, polarnost, oblika, nevezni pari, molska masa) z
+    napačnimi možnostmi iz tipičnih napak. Šteje le prvi odgovor (misija »Hitri kviz«). Fragmenti in
+    raztopine nimajo vprašanj.
+42. **Potiskanje (push).** V okolju ni bilo poverilnic za GitHub (`git push` zahteva uporabniško
+    ime), zato so commiti na lokalni veji `feature/gimnazija`; potisniti jih je treba ročno
+    (`git push -u dtomic feature/gimnazija`, remote `dtomic` = github.com/dtomic28/Atomics).

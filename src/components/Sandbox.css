@@ -274,3 +274,18 @@ body:has(.featured-overlay) .placed-item--lifted {
   font-size: 1rem;
   pointer-events: none;
 }
+
+/* State of matter at the lab temperature: (s), (l), (g), (aq). */
+.placed-item__state {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: rgb(255 255 255 / 0.85);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  pointer-events: none;
+}

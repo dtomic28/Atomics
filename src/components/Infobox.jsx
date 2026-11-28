@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { describeBond } from '../logic/describeSubstance.js'
 import { LabNotes } from './LabResultInfobox.jsx'
+import Quiz from './Quiz.jsx'
 import './Infobox.css'
 
 const VARIANT_LABEL = {
@@ -71,6 +72,7 @@ function Infobox({ substance, variant = 'discovery', result, onClose }) {
         </div>
         {result && <LabNotes result={result} />}
         {result?.note && result.recipeType === 'lab' && <p className="infobox-lab-line">{result.note}</p>}
+        {variant === 'discovery' && <Quiz key={substance.id} substance={substance} />}
       </section>
     </div>
   )

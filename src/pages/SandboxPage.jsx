@@ -20,6 +20,7 @@ import PeriodicBar from '../components/PeriodicBar.jsx'
 import Tutorial from '../components/Tutorial.jsx'
 import { useGame } from '../context/useGame.js'
 import { useLearning } from '../context/LearningProvider.jsx'
+import { STATE_NAMES, stateAt } from '../chem/stateOfMatter.ts'
 import { dropPosition } from '../logic/dropPosition.js'
 import { getProgress } from '../logic/progress.js'
 import { STAGES } from '../data/stages.js'
@@ -174,6 +175,11 @@ function SandboxPage() {
     const fusion =
         outcome && (outcome.type === 'discovery' || outcome.type === 'known') ? describeFusion(lastBond, outcome, canvas) : null
     const waitingIds = new Set(pending.flatMap((p) => [p.sourceId, p.targetId]))
+    // State of matter of each substance at the current lab temperature (melting/boiling points).
+    const stateOf = (substanceId) => {
+        const state = stateAt(getSubstance(substanceId), lab.temperature)
+        return state ? { symbol: state, title: `${STATE_NAMES[state]} pri ${lab.temperature} °C` } : null
+    }
     // Last heat effect / follow-up, shown in the lab island so known reactions also give feedback.
     const lastEvent =
         lastResult && (lastResult.heat || lastResult.followUps?.length)
@@ -227,6 +233,7 @@ function SandboxPage() {
                         fusion={fusion}
                         liftedId={liftedId}
                         waitingIds={waitingIds}
+                        stateOf={stateOf}
                         onBond={handleBond}
                         onRejectEnd={() => setLastBond(null)}
                     />

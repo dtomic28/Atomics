@@ -13,7 +13,9 @@
       "description": "Molekulo vodika sestavljata dva vodikova atoma, povezana z enojno kovalentno vezjo. Atoma si delita en elektronski par enakomerno, zato je molekula nepolarna. Je najlažji plin.",
       "foundIn": "Vodik je najpogostejši element v vesolju (zvezde, Sonce). Na Zemlji ga skoraj ni kot prostega plina, je pa vezan v vodi.",
       "uses": "Gorivo za rakete in gorivne celice, pridobivanje amoniaka za gnojila.",
-      "hint": "Poskusi združiti dva enaka atoma vodika."
+      "hint": "Poskusi združiti dva enaka atoma vodika.",
+      "meltingPoint": -259.2,
+      "boilingPoint": -252.9
     },
     {
       "id": "O2",
@@ -28,7 +30,9 @@
       "description": "Molekulo kisika sestavljata dva kisikova atoma, povezana z dvojno kovalentno vezjo (dva skupna elektronska para). Molekula je nepolarna.",
       "foundIn": "V zraku (približno 21 %), raztopljen v vodi, nastaja pri fotosintezi rastlin.",
       "uses": "Potreben za dihanje in gorenje, uporablja se v medicini (kisikove jeklenke) in pri varjenju.",
-      "hint": "Poskusi združiti dva atoma kisika."
+      "hint": "Poskusi združiti dva atoma kisika.",
+      "meltingPoint": -218.8,
+      "boilingPoint": -183.0
     },
     {
       "id": "N2",
@@ -43,7 +47,9 @@
       "description": "Molekulo dušika sestavljata dva dušikova atoma, povezana s trojno kovalentno vezjo (trije skupni elektronski pari). Vez je zelo močna, zato je dušik malo reaktiven.",
       "foundIn": "Glavna sestavina zraka (približno 78 %).",
       "uses": "Pridobivanje amoniaka in gnojil, zaščitni plin v embalaži hrane, tekoči dušik za hlajenje.",
-      "hint": "Poskusi združiti dva atoma dušika."
+      "hint": "Poskusi združiti dva atoma dušika.",
+      "meltingPoint": -210.0,
+      "boilingPoint": -195.8
     },
     {
       "id": "Cl2",
@@ -58,7 +64,9 @@
       "description": "Molekulo klora sestavljata dva klorova atoma, povezana z enojno kovalentno vezjo. Klor je rumenozelen, strupen plin z ostrim vonjem. Spada med halogene.",
       "foundIn": "V naravi ni prost, ker je zelo reaktiven. Vezan je v soleh, npr. v natrijevem kloridu v morski vodi.",
       "uses": "Razkuževanje pitne vode in vode v bazenih, izdelava plastike PVC.",
-      "hint": "Poskusi združiti dva atoma klora."
+      "hint": "Poskusi združiti dva atoma klora.",
+      "meltingPoint": -101.5,
+      "boilingPoint": -34.0
     },
     {
       "id": "H2O",
@@ -73,7 +81,9 @@
       "description": "Molekulo vode sestavljata dva vodikova atoma in en kisikov atom, povezana z enojnima kovalentnima vezema. Molekula je kotna in polarna: kisik elektrone privlači močneje kot vodik.",
       "foundIn": "Morja, reke, jezera, led in vodna para v zraku. Človeško telo je približno 60 % vode.",
       "uses": "Pitje, kuhanje, kmetijstvo, industrija. Je najpomembnejše topilo.",
-      "hint": "Poskusi vodik in kisik združevati po korakih: najprej H + O."
+      "hint": "Poskusi vodik in kisik združevati po korakih: najprej H + O.",
+      "meltingPoint": 0,
+      "boilingPoint": 100
     },
     {
       "id": "HCl",
@@ -89,7 +99,9 @@
       "foundIn": "Klorovodikova kislina je v želodčnem soku in pomaga pri prebavi.",
       "uses": "Čiščenje kovin, uravnavanje kislosti v industriji, izdelava drugih snovi.",
       "hint": "Poskusi združiti vodik s klorom.",
-      "reagent": true
+      "reagent": true,
+      "meltingPoint": -114.2,
+      "boilingPoint": -85.1
     },
     {
       "id": "CH4",
@@ -104,7 +116,9 @@
       "description": "Molekulo metana sestavljajo en ogljikov in štirje vodikovi atomi, povezani s štirimi enojnimi kovalentnimi vezmi. Molekula je simetrična, zato je nepolarna.",
       "foundIn": "Glavna sestavina zemeljskega plina. Nastaja pri gnitju in v prebavilih prežvekovalcev (krav).",
       "uses": "Gorivo za ogrevanje in kuhanje. Je tudi toplogredni plin.",
-      "hint": "Ogljik potrebuje 4 vodike. Začni s C + H in dodajaj vodik."
+      "hint": "Ogljik potrebuje 4 vodike. Začni s C + H in dodajaj vodik.",
+      "meltingPoint": -182.5,
+      "boilingPoint": -161.5
     },
     {
       "id": "CO2",
@@ -119,7 +133,9 @@
       "description": "Molekulo sestavljata en ogljikov in dva kisikova atoma, povezana z dvema dvojnima kovalentnima vezema. Vezi so polarne, a je molekula linearna in simetrična, zato je kot celota nepolarna.",
       "foundIn": "V zraku (približno 0,04 %), v izdihanem zraku, nastaja pri gorenju. Rastline ga porabljajo pri fotosintezi.",
       "uses": "Mehurčki v gaziranih pijačah, gasilni aparati, suhi led. Je toplogredni plin.",
-      "hint": "Poskusi ogljikov oksid združiti s kisikom."
+      "hint": "Poskusi ogljikov oksid združiti s kisikom.",
+      "meltingPoint": -78.5,
+      "boilingPoint": -78.5
     },
     {
       "id": "NH3",
@@ -134,7 +150,9 @@
       "description": "Molekulo amoniaka sestavljajo en dušikov in trije vodikovi atomi, povezani s tremi enojnimi kovalentnimi vezmi. Molekula je polarna. Amoniak je plin z ostrim, dražečim vonjem.",
       "foundIn": "Nastaja pri razkroju beljakovin (npr. v gnoju). Industrijsko ga pridobivajo iz dušika in vodika.",
       "uses": "Izdelava umetnih gnojil, čistila za steklo.",
-      "hint": "Dušik potrebuje 3 vodike. Začni z N + H in dodajaj vodik."
+      "hint": "Dušik potrebuje 3 vodike. Začni z N + H in dodajaj vodik.",
+      "meltingPoint": -77.7,
+      "boilingPoint": -33.3
     },
     {
       "id": "CO",
@@ -149,7 +167,9 @@
       "description": "Molekulo sestavljata ogljikov in kisikov atom, povezana s trojno kovalentno vezjo. Je strupen plin brez barve in vonja, zato je zelo nevaren.",
       "foundIn": "Nastaja pri nepopolnem gorenju (slabo prezračene peči, izpušni plini avtomobilov).",
       "uses": "V industriji za pridobivanje železa iz rude. Doma nas pred njim ščitijo detektorji CO.",
-      "hint": "Poskusi ogljik združiti z enim atomom kisika."
+      "hint": "Poskusi ogljik združiti z enim atomom kisika.",
+      "meltingPoint": -205.0,
+      "boilingPoint": -191.5
     },
     {
       "id": "NaCl",
@@ -164,7 +184,9 @@
       "description": "Natrijev atom odda en elektron in postane natrijev ion Na⁺, klorov atom ga sprejme in postane kloridni ion Cl⁻. Nasprotno nabite ione drži skupaj ionska vez. Ioni so urejeni v kristal.",
       "foundIn": "Glavna sestavina kuhinjske soli. Raztopljen je v morski vodi, v zemlji je kamena sol. Pri nas ga pridobivajo v Sečoveljskih solinah.",
       "uses": "Prehrana in konzerviranje hrane, posipanje cest pozimi, izdelava klora in natrijevega hidroksida.",
-      "hint": "Poskusi natrij združiti s klorom."
+      "hint": "Poskusi natrij združiti s klorom.",
+      "meltingPoint": 801,
+      "boilingPoint": 1465
     },
     {
       "id": "MgO",
@@ -179,7 +201,9 @@
       "description": "Magnezijev atom odda dva elektrona (ion Mg²⁺), kisikov atom ju sprejme (oksidni ion O²⁻). Ione drži skupaj ionska vez. Je bela trdna snov.",
       "foundIn": "Nastane, ko magnezij gori z zelo svetlim belim plamenom.",
       "uses": "Ognjevzdržne obloge peči, zdravila proti zgagi, prehranski dodatek magnezija.",
-      "hint": "Poskusi magnezij združiti s kisikom."
+      "hint": "Poskusi magnezij združiti s kisikom.",
+      "meltingPoint": 2852,
+      "boilingPoint": 3600
     },
     {
       "id": "CaO",
@@ -194,7 +218,9 @@
       "description": "Kalcijev atom odda dva elektrona (ion Ca²⁺), kisikov atom ju sprejme (oksidni ion O²⁻). Ione drži skupaj ionska vez. Imenujemo ga tudi žgano apno.",
       "foundIn": "Pridobivajo ga z žganjem apnenca, ki ga je v Sloveniji veliko.",
       "uses": "Gradbeništvo (malta, cement), apnenje kislih tal, čiščenje odpadnih voda.",
-      "hint": "Poskusi kalcij združiti s kisikom."
+      "hint": "Poskusi kalcij združiti s kisikom.",
+      "meltingPoint": 2613,
+      "boilingPoint": 2850
     },
     {
       "id": "MgCl2",
@@ -209,7 +235,9 @@
       "description": "Magnezijev atom odda dva elektrona, vsak od dveh klorovih atomov sprejme enega. Nastanejo ion Mg²⁺ in dva iona Cl⁻, ki jih drži skupaj ionska vez.",
       "foundIn": "Raztopljen v morski vodi.",
       "uses": "Posipanje cest, pridobivanje kovinskega magnezija, strjevanje tofuja.",
-      "hint": "Poskusi magnezij združiti z molekulo klora."
+      "hint": "Poskusi magnezij združiti z molekulo klora.",
+      "meltingPoint": 714,
+      "boilingPoint": 1412
     },
     {
       "id": "SO2",
@@ -224,7 +252,9 @@
       "description": "Molekulo sestavljata en žveplov in dva kisikova atoma, povezana s kovalentnimi vezmi. Molekula je kotna in polarna. Je brezbarven plin z ostrim vonjem.",
       "foundIn": "Nastaja pri izbruhih vulkanov in pri sežiganju premoga ter nafte. V ozračju povzroča kisle padavine.",
       "uses": "Konzervans v vinu in suhem sadju, izdelava žveplove kisline.",
-      "hint": "Poskusi žveplo združiti z molekulo kisika."
+      "hint": "Poskusi žveplo združiti z molekulo kisika.",
+      "meltingPoint": -72.0,
+      "boilingPoint": -10.0
     },
     {
       "id": "SO3",
@@ -240,7 +270,9 @@
       "description": "Molekulo sestavljajo en žveplov in trije kisikovi atomi, povezani s kovalentnimi vezmi. Molekula je ploska in simetrična, zato je nepolarna. Z vodo burno reagira, pri tem nastane žveplova kislina.",
       "foundIn": "V ozračju nastaja iz žveplovega dioksida in je vmesni korak pri nastanku kislega dežja.",
       "uses": "Industrijska proizvodnja žveplove kisline (kontaktni postopek).",
-      "hint": "Poskusi žveplov dioksid združiti z atomom kisika."
+      "hint": "Poskusi žveplov dioksid združiti z atomom kisika.",
+      "meltingPoint": 16.9,
+      "boilingPoint": 45.0
     },
     {
       "id": "H2SO4",
@@ -256,7 +288,9 @@
       "foundIn": "Nastaja v ozračju iz žveplovega dioksida in je vzrok kislih padavin.",
       "uses": "Avtomobilski akumulatorji, izdelava gnojil, kemijska industrija.",
       "hint": "Poskusi žveplov trioksid združiti z vodo.",
-      "reagent": true
+      "reagent": true,
+      "meltingPoint": 10.3,
+      "boilingPoint": 337
     },
     {
       "id": "NaOH",
@@ -271,7 +305,9 @@
       "description": "Sestavljata ga natrijev ion Na⁺ in hidroksidni ion OH⁻, ki ju drži skupaj ionska vez. Je močna, jedka baza. Nastane, ko natrij burno reagira z vodo; pri tem se sprošča vodik.",
       "foundIn": "V naravi ga ni, pridobivajo ga industrijsko.",
       "uses": "Izdelava mila, čistila za odtoke, izdelava papirja.",
-      "hint": "Poskusi natrij združiti z vodo."
+      "hint": "Poskusi natrij združiti z vodo.",
+      "meltingPoint": 318,
+      "boilingPoint": 1388
     },
     {
       "id": "Ca(OH)2",
@@ -286,7 +322,8 @@
       "description": "Sestavljata ga kalcijev ion Ca²⁺ in dva hidroksidna iona OH⁻, ki jih drži skupaj ionska vez. Je baza. Imenujemo ga tudi gašeno apno, ker nastane, ko žgano apno »pogasimo« z vodo.",
       "foundIn": "Pridobivajo ga iz kalcijevega oksida in vode.",
       "uses": "Malta in beljenje sten, apnenje kislih tal, apnica za dokazovanje ogljikovega dioksida.",
-      "hint": "Poskusi kalcijev oksid združiti z vodo."
+      "hint": "Poskusi kalcijev oksid združiti z vodo.",
+      "meltingPoint": 580
     },
     {
       "id": "H2O2",
@@ -301,7 +338,9 @@
       "description": "Molekulo sestavljata dva vodikova in dva kisikova atoma, povezana z enojnimi kovalentnimi vezmi. Kisikova atoma sta povezana med seboj. Snov počasi razpade na vodo in kisik.",
       "foundIn": "V majhnih količinah nastaja v celicah in v ozračju.",
       "uses": "Razkuževanje ran (3 % raztopina), beljenje las, papirja in zob.",
-      "hint": "Poskusi združiti dva delca OH."
+      "hint": "Poskusi združiti dva delca OH.",
+      "meltingPoint": -0.4,
+      "boilingPoint": 150.2
     },
     {
       "id": "OH",
@@ -401,7 +440,9 @@
       "foundIn": "V naravi ni prost; vezan je v mineralih, npr. v fluoritu CaF₂.",
       "uses": "Pridobivanje uranovega heksafluorida za jedrsko gorivo, teflona in fluoridov za zobne paste.",
       "hint": "Poskusi združiti dva atoma fluora.",
-      "countsInProgress": false
+      "countsInProgress": false,
+      "meltingPoint": -219.6,
+      "boilingPoint": -188.1
     },
     {
       "id": "HF",
@@ -417,7 +458,9 @@
       "foundIn": "Nastaja iz fluorovih mineralov in žveplove kisline; v vodi je fluorovodikova kislina.",
       "uses": "Jedkanje stekla, proizvodnja teflona in hladil.",
       "hint": "Poskusi združiti vodik in fluor.",
-      "countsInProgress": false
+      "countsInProgress": false,
+      "meltingPoint": -83.6,
+      "boilingPoint": 19.5
     },
     {
       "id": "KCl",
@@ -433,7 +476,9 @@
       "foundIn": "Mineral silvin; v morski vodi in v rastlinah.",
       "uses": "Kalijeva gnojila, nadomestek kuhinjske soli.",
       "hint": "Poskusi kalij združiti s klorom.",
-      "countsInProgress": false
+      "countsInProgress": false,
+      "meltingPoint": 770,
+      "boilingPoint": 1420
     },
     {
       "id": "KF",
@@ -449,7 +494,9 @@
       "foundIn": "V naravi redek; pripravimo ga iz kalijevega karbonata in fluorovodikove kisline.",
       "uses": "Vir fluoridnih ionov v kemijski sintezi, jedkanje stekla.",
       "hint": "Poskusi kalij združiti s fluorom.",
-      "countsInProgress": false
+      "countsInProgress": false,
+      "meltingPoint": 858,
+      "boilingPoint": 1502
     },
     {
       "id": "C2H5OH",
@@ -467,7 +514,9 @@
       "hint": "Etanol vzemi z laboratorijske police.",
       "countsInProgress": false,
       "reagent": true,
-      "organicClass": "alkohol"
+      "organicClass": "alkohol",
+      "meltingPoint": -114.1,
+      "boilingPoint": 78.4
     },
     {
       "id": "C2H5OSO3H",
@@ -499,7 +548,9 @@
       "foundIn": "Pripravimo ga z dehidracijo etanola z žveplovo kislino pri približno 140 °C.",
       "uses": "Topilo v laboratoriju, včasih anestetik pri operacijah.",
       "hint": "Etil hidrogensulfatu pri 140 °C dodaj še en etanol.",
-      "countsInProgress": false
+      "countsInProgress": false,
+      "meltingPoint": -116.3,
+      "boilingPoint": 34.6
     },
     {
       "id": "C2H4",
@@ -516,7 +567,9 @@
       "uses": "Surovina za polieten (PE), etanol in mnoge druge snovi.",
       "hint": "Etanol in žveplovo kislino segrej nad 165 °C.",
       "countsInProgress": false,
-      "organicClass": "alken"
+      "organicClass": "alken",
+      "meltingPoint": -169.2,
+      "boilingPoint": -103.7
     },
     {
       "id": "V2O5",
@@ -534,7 +587,9 @@
       "hint": "Vanadijev(V) oksid vzemi s police in ga postavi na platno ob SO₂ in O₂.",
       "countsInProgress": false,
       "reagent": true,
-      "catalyst": true
+      "catalyst": true,
+      "meltingPoint": 690,
+      "boilingPoint": 1750
     },
     {
       "id": "Ba(OH)2",
@@ -551,7 +606,8 @@
       "uses": "Šolski poskus endotermne reakcije, analizna kemija.",
       "hint": "Barijev hidroksid vzemi s police.",
       "countsInProgress": false,
-      "reagent": true
+      "reagent": true,
+      "meltingPoint": 407
     },
     {
       "id": "NH4Cl",
@@ -568,7 +624,9 @@
       "uses": "Gnojila, spajkanje (čiščenje kovin), sladki »salmiakovi« bonboni.",
       "hint": "Amonijev klorid vzemi s police.",
       "countsInProgress": false,
-      "reagent": true
+      "reagent": true,
+      "meltingPoint": 338,
+      "boilingPoint": 338
     },
     {
       "id": "BaCl2",
@@ -584,7 +642,9 @@
       "foundIn": "Pripravimo ga iz barita (BaSO₄).",
       "uses": "Dokazovanje sulfatnih ionov (bela oborina BaSO₄), zeleni ognjemeti.",
       "hint": "Zmešaj barijev hidroksid in amonijev klorid.",
-      "countsInProgress": false
+      "countsInProgress": false,
+      "meltingPoint": 962,
+      "boilingPoint": 1560
     },
     {
       "id": "CaCl2",
@@ -600,7 +660,9 @@
       "foundIn": "Nastaja kot stranski produkt Solvayevega postopka.",
       "uses": "Posipanje cest, sušilo za pline, v živilstvu.",
       "hint": "Segrej gašeno apno z amonijevim kloridom.",
-      "countsInProgress": false
+      "countsInProgress": false,
+      "meltingPoint": 772,
+      "boilingPoint": 1935
     },
     {
       "id": "NaCl(aq)",

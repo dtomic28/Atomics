@@ -50,6 +50,7 @@ function PlacedItem({
   bondSourceAtom,
   lifted,
   waiting,
+  matterState,
   nudge,
   appear,
   onBondStart,
@@ -121,6 +122,11 @@ function PlacedItem({
         <Molecule substanceId={substanceId} renderAtom={renderAtom} />
         {ionizing && <ElectronTransfers substanceId={substanceId} />}
       </div>
+      {matterState && (
+        <span className="placed-item__state" title={matterState.title}>
+          ({matterState.symbol})
+        </span>
+      )}
       {waiting && (
         <span className="placed-item__waiting" title="Čaka na prave pogoje (temperatura, svetloba, katalizator)">
           ⏳
@@ -150,7 +156,7 @@ function BondPreview({ from, to }) {
   )
 }
 
-function Sandbox({ items, rejection, fusion, liftedId, waitingIds, onBond, onRejectEnd }) {
+function Sandbox({ items, rejection, fusion, liftedId, waitingIds, stateOf, onBond, onRejectEnd }) {
   const canvasRef = useRef(null)
   const { setNodeRef, isOver } = useDroppable({ id: SANDBOX_ID })
   const { bond, startBond } = useBondDrag(canvasRef, (sourceId, targetId) => {
@@ -190,6 +196,7 @@ function Sandbox({ items, rejection, fusion, liftedId, waitingIds, onBond, onRej
             bondSourceAtom={bond?.sourceId === item.id ? bond.sourceAtom : null}
             lifted={item.id === liftedId}
             waiting={waitingIds?.has(item.id)}
+            matterState={stateOf?.(item.substanceId)}
             nudge={nudgeFor(item)}
             appear={appear && { ...appear, ionizing: fusion.ionizing }}
             onBondStart={startBond}
